@@ -1,9 +1,11 @@
 目标：让 https://你的用户名.github.io/仓库名/ 能打开本站的 index.html，这样二维码才不会 404。
 
+重要：请新建一个「仅用于本售后页」的 GitHub 仓库，不要复用你品牌独立站或其它项目的仓库（例如不要推到 poqqkt-store），避免文件混在一起、互相覆盖。
+
 一、在 GitHub 网页新建仓库
 ------------------------
 1. 登录 https://github.com → New repository
-2. 仓库名建议用英文短横线，例如：cold-machine-code（与下面命令一致）
+2. 仓库名建议用英文短横线，且一看就懂用途，例如：cold-therapy-support（与下面命令一致）
 3. 可以选 Public，不要勾选「Add a README」（避免推送冲突）
 4. 创建完成后，记下：用户名、仓库名
 
