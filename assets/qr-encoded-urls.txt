@@ -1,7 +1,7 @@
 These URLs are encoded inside the PNG files (for silk print verification):
 
 qr-entry-support.png
-  https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/?entry=support
+  https://fashingg-ship-it.github.io/cold-therapy-support/?entry=support
 
 qr-entry-guide.png
-  https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/?entry=guide
+  https://fashingg-ship-it.github.io/cold-therapy-support/?entry=guide
