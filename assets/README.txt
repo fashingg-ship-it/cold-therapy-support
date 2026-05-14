@@ -8,8 +8,8 @@ Recommended: PNG or JPEG, width 800–1200px, compressed for mobile.
 
 ---
 
-Silk-print QR images (edit ../site-base-url.txt then run ../generate_qr_pngs.py):
+Silk-print QR images (run ../generate_qr_pngs.py):
 
-  qr-entry-support.png   ->  ...?entry=support
-  qr-entry-guide.png     ->  ...?entry=guide
-  qr-encoded-urls.txt    ->  exact URLs encoded in the PNGs
+  qr-entry-support.png -> URL in ../support-qr-url.txt (Google Form by default)
+  qr-entry-guide.png   -> ../site-base-url.txt base + ?entry=guide
+  qr-encoded-urls.txt  -> exact URLs encoded in the PNGs

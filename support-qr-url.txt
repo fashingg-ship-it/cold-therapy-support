@@ -1,0 +1,3 @@
+# 售后二维码（qr-entry-support.png）直接指向的链接，一般为 Google 表单。
+# 换表单时只改本行并重新运行：python generate_qr_pngs.py
+https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en

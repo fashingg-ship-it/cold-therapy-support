@@ -32,8 +32,9 @@
 
 四、生成可印刷的二维码
 ------------------------
-双击运行：一键配置网址并生成二维码.bat
-按提示输入同一套「用户名、仓库名」，会在 assets 下覆盖生成：
-  qr-entry-support.png
-  qr-entry-guide.png
-用手机扫这两个文件测试，确认能进页面后再交给印厂。
+双击运行：一键配置网址并生成二维码.bat（或改好 site-base-url.txt 后运行 生成二维码图片.bat）。
+
+- qr-entry-support.png：扫后直接打开 Google 表单（地址在 support-qr-url.txt，换表单只改该文件并重生成）。
+- qr-entry-guide.png：扫后打开网站 Quick start 区块（?entry=guide）。
+
+用手机扫两个 PNG 测试，确认后再交给印厂。

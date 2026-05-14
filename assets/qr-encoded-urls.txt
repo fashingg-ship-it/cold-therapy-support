@@ -1,7 +1,7 @@
 These URLs are encoded inside the PNG files (for silk print verification):
 
-qr-entry-support.png
-  https://fashingg-ship-it.github.io/cold-therapy-support/?entry=support
+qr-entry-support.png (opens Google Form directly)
+  https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en
 
-qr-entry-guide.png
+qr-entry-guide.png (opens site Quick start)
   https://fashingg-ship-it.github.io/cold-therapy-support/?entry=guide

@@ -53,9 +53,11 @@
 推荐：双击「一键配置网址并生成二维码.bat」，按提示输入 GitHub 用户名和仓库名，
 会自动写入 site-base-url.txt 并覆盖生成：
 
-  assets/qr-entry-support.png   — 售后入口（?entry=support）
-  assets/qr-entry-guide.png     — 教程入口（?entry=guide）
-  assets/qr-encoded-urls.txt    — 当前 PNG 里编码的完整网址（便于核对）
+  assets/qr-entry-support.png — 直接打开 Google 售后表单（链接见 support-qr-url.txt）
+  assets/qr-entry-guide.png   — 打开本站 Quick start（?entry=guide）
+  assets/qr-encoded-urls.txt — 两个 PNG 里实际编码的网址（便于核对）
+
+换表单：改 support-qr-url.txt 后运行「生成二维码图片.bat」或 python generate_qr_pngs.py。
 
 若你已手动改好 site-base-url.txt，也可只双击「生成二维码图片.bat」。
 
