@@ -50,12 +50,15 @@
 
 丝印用 PNG 二维码（可直接交给印厂）
 ------------------------
-已生成在 assets 文件夹（若你改过 site-base-url.txt，请双击「生成二维码图片.bat」重新生成）：
+推荐：双击「一键配置网址并生成二维码.bat」，按提示输入 GitHub 用户名和仓库名，
+会自动写入 site-base-url.txt 并覆盖生成：
 
   assets/qr-entry-support.png   — 售后入口（?entry=support）
   assets/qr-entry-guide.png     — 教程入口（?entry=guide）
   assets/qr-encoded-urls.txt    — 当前 PNG 里编码的完整网址（便于核对）
 
-印厂前必做：编辑项目根目录的「site-base-url.txt」，把那一行改成你的真实 GitHub Pages 根地址
-（例如 https://你的用户名.github.io/你的仓库名/），保存后双击「生成二维码图片.bat」，
-再把这个 assets 里的两个 PNG 发给印厂。占位地址印的码扫了打不开。
+若你已手动改好 site-base-url.txt，也可只双击「生成二维码图片.bat」。
+
+首次上线 GitHub Pages 的完整步骤见：GITHUB_PAGES_DEPLOY.txt
+
+印厂前务必用手机扫上述两个 PNG 测试；占位或错误域名会 404。

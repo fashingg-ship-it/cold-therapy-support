@@ -29,7 +29,7 @@ if errorlevel 1 (
 )
 echo.
 echo 完成。请用手机扫 assets 里的两个 PNG 测试。
-echo 若仍 404：请在浏览器打开下面地址，确认能打开后再印。
+echo 若仍 404：先按 GITHUB_PAGES_DEPLOY.txt 把网站部署到 GitHub Pages，再重新运行本脚本。
 type site-base-url.txt | findstr /v "^#"
 echo.
 pause
