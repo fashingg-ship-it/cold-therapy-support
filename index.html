@@ -248,7 +248,7 @@
       <h2 id="guide-heading">Quick start</h2>
       <p>Watch the full setup walkthrough.</p>
       <div class="btn-row">
-        <a id="btn-youtube" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+        <a id="btn-youtube" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Watch Video</a>
         <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
       </div>
       <p class="fineprint">For warranty questions, you can find your purchase record in your Amazon order history.</p>
@@ -319,7 +319,7 @@
       } else {
         ytBtn.href = "#guide";
         ytBtn.removeAttribute("target");
-        ytBtn.title = "Replace YOUTUBE_URL in index.html with your YouTube watch link";
+        ytBtn.title = "Replace YOUTUBE_URL in index.html with your video URL";
       }
 
       if (!isPlaceholder(CONFIG.MANUAL_PDF_URL)) {
@@ -335,8 +335,8 @@
         titleEl.textContent = "Need help with your Cold Therapy System?";
         subEl.textContent = "We’ve got you covered.";
       } else if (entry === "guide") {
-        titleEl.textContent = "Get the most out of your Cold Therapy System";
-        subEl.textContent = "Quick start video + manual";
+        titleEl.textContent = "Cold Therapy System";
+        subEl.textContent = "Support & quick start";
       }
 
       var prefersReduced =
