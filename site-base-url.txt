@@ -1,0 +1,6 @@
+# 只保留一行「根地址」用于生成二维码图片（不要带 ?entry=）。
+# 印厂前请改成你的真实 GitHub Pages 地址，例如：
+# https://你的用户名.github.io/你的仓库名/
+#
+# 改好后保存，再运行：python generate_qr_pngs.py
+https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/

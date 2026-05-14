@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Support and quick start resources for your Cold Therapy System." />
+  <title>Support &amp; Guides</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5c6670;
+      --primary: #1e4db7;
+      --primary-hover: #163a90;
+      --accent-bg: #e8f5e9;
+      --accent-text: #1b5e20;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --max: 560px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 0.5rem 0 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge--warranty {
+      background: var(--accent-bg);
+      border-color: #c8e6c9;
+      color: var(--accent-text);
+    }
+
+    .badge strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .badge--warranty strong {
+      color: #2e7d32;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 1.25rem 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    section.is-target {
+      outline: 3px solid rgba(30, 77, 183, 0.35);
+      outline-offset: 2px;
+    }
+
+    section h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    section > p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e0e7ff;
+    }
+
+    .collage-wrap {
+      margin-top: 1rem;
+    }
+
+    .collage-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .collage-fallback {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      background: #e8ecf1;
+    }
+
+    .collage-fallback.show {
+      display: flex;
+    }
+
+    .collage-fallback span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.5rem 0 0;
+      line-height: 1.55;
+    }
+
+    footer p {
+      margin: 0.4rem 0;
+    }
+
+    .fineprint {
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!--
+      丝印二维码里是固定网址；更新本文件并 push 到 GitHub 后，客户扫同一码即可看到新内容。
+      详见：丝印与更新说明.txt
+    -->
+    <!--
+      CONFIG — replace these URLs before publishing:
+      - GOOGLE_FORM_URL: your form “Send” link (ends with /viewform?usp=sharing or similar)
+      - YOUTUBE_URL: single long tutorial video
+      - MANUAL_PDF_URL: direct link to your PDF (Dropbox/S3/Drive with download works)
+      If MANUAL_PDF_URL is empty, the manual button is hidden.
+    -->
+    <div class="hero">
+      <h1 id="page-title">Cold Therapy System</h1>
+      <p id="page-sub">Support &amp; quick start</p>
+    </div>
+
+    <div class="badges">
+      <div class="badge badge--warranty">
+        <strong>Warranty</strong>
+        Warranty coverage begins on the date you receive the product.
+      </div>
+      <div class="badge">
+        <strong>Response time</strong>
+        Most issues receive a first response within 24 business hours.
+      </div>
+    </div>
+
+    <section id="guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Quick start</h2>
+      <p>Watch the full setup walkthrough.</p>
+      <div class="btn-row">
+        <a id="btn-youtube" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+        <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
+      </div>
+      <p class="fineprint">For warranty questions, you can find your purchase record in your Amazon order history.</p>
+      <div class="collage-wrap">
+        <figure>
+          <img
+            id="collage-img"
+            class="collage-img"
+            src="assets/cold-therapy-bag.png"
+            alt="Cold Therapy System in use."
+            loading="lazy"
+            decoding="async"
+          />
+          <div id="collage-fallback" class="collage-fallback" aria-hidden="true">
+            <span>Add assets/cold-therapy-bag.png (one image)</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-heading">
+      <h2 id="support-heading">Support request</h2>
+      <p>
+        Submit the form with your Amazon order number and issue type. Issue description is optional but helps us resolve faster.
+      </p>
+      <div class="btn-row">
+        <a id="btn-form" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Submit a Request</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>We respect your privacy. Your data is used solely to assist with your support request.</p>
+      <p>Most issues are resolved within 24 business hours.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var CONFIG = {
+        // Google Forms → Send → Link
+        GOOGLE_FORM_URL:
+          "https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en",
+        // YouTube watch URL; keep placeholder until you have the real link (button stays visible)
+        YOUTUBE_URL: "REPLACE_WITH_YOUTUBE_VIDEO_URL",
+        MANUAL_PDF_URL: ""
+      };
+
+      var formBtn = document.getElementById("btn-form");
+      var ytBtn = document.getElementById("btn-youtube");
+      var manualBtn = document.getElementById("btn-manual");
+      var titleEl = document.getElementById("page-title");
+      var subEl = document.getElementById("page-sub");
+
+      function isPlaceholder(url) {
+        return !url || url.indexOf("REPLACE_") === 0;
+      }
+
+      if (!isPlaceholder(CONFIG.GOOGLE_FORM_URL)) {
+        formBtn.href = CONFIG.GOOGLE_FORM_URL;
+      } else {
+        formBtn.href = "#support";
+        formBtn.setAttribute("aria-disabled", "true");
+        formBtn.title = "Set GOOGLE_FORM_URL in index.html";
+      }
+
+      if (!isPlaceholder(CONFIG.YOUTUBE_URL)) {
+        ytBtn.href = CONFIG.YOUTUBE_URL;
+      } else {
+        ytBtn.href = "#guide";
+        ytBtn.removeAttribute("target");
+        ytBtn.title = "Replace YOUTUBE_URL in index.html with your YouTube watch link";
+      }
+
+      if (!isPlaceholder(CONFIG.MANUAL_PDF_URL)) {
+        manualBtn.href = CONFIG.MANUAL_PDF_URL;
+      } else {
+        manualBtn.style.display = "none";
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var entry = (params.get("entry") || "").toLowerCase();
+
+      if (entry === "support") {
+        titleEl.textContent = "Need help with your Cold Therapy System?";
+        subEl.textContent = "We’ve got you covered.";
+      } else if (entry === "guide") {
+        titleEl.textContent = "Get the most out of your Cold Therapy System";
+        subEl.textContent = "Quick start video + manual";
+      }
+
+      var prefersReduced =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function pulseTarget(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("is-target");
+        el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        window.setTimeout(function () {
+          el.classList.remove("is-target");
+        }, 2200);
+      }
+
+      if (entry === "support") {
+        window.requestAnimationFrame(function () {
+          pulseTarget("support");
+        });
+      } else if (entry === "guide") {
+        window.requestAnimationFrame(function () {
+          pulseTarget("guide");
+        });
+      }
+
+      var collageImg = document.getElementById("collage-img");
+      var collageFb = document.getElementById("collage-fallback");
+      collageImg.addEventListener("error", function () {
+        collageImg.style.display = "none";
+        collageFb.classList.add("show");
+      });
+      if (collageImg.complete && collageImg.naturalWidth === 0) {
+        collageImg.dispatchEvent(new Event("error"));
+      }
+    })();
+  </script>
+</body>
+</html>

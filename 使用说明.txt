@@ -1,0 +1,61 @@
+本地立刻看到页面（推荐）
+------------------------
+双击「预览.bat」，会用系统默认浏览器打开本页的 index.html。
+
+丝印后如何「只改页面、不重印二维码」（必读）
+------------------------
+详见同文件夹里的「丝印与更新说明.txt」。
+要点：二维码里印的是 **固定网址**；你通过 **修改本仓库并推送到 GitHub** 更新
+`index.html` 等文件即可，客户扫 **同一个码** 会看到新内容。
+
+带参数预览（模拟两个二维码）
+------------------------
+若已安装 Python 3，在本文件夹打开终端执行：
+
+  python -m http.server 5173
+
+浏览器访问：
+  http://127.0.0.1:5173/
+  http://127.0.0.1:5173/?entry=support
+  http://127.0.0.1:5173/?entry=guide
+
+上线（GitHub Pages）
+------------------------
+1. 把本文件夹推送到 GitHub 仓库
+2. Settings → Pages → Source 选 main 分支、/ (root)
+3. 访问 https://你的用户名.github.io/仓库名/
+4. 两个二维码分别印：
+   ...?entry=support
+   ...?entry=guide
+
+上线前必改
+------------------------
+打开 index.html，在底部找到 CONFIG，填写：
+  GOOGLE_FORM_URL
+  YOUTUBE_URL
+  MANUAL_PDF_URL（没有就留空字符串，页面会隐藏手册按钮）
+
+产品图：`assets/cold-therapy-bag.png`（可替换同路径文件或改 index.html 里的文件名）
+
+生成两个二维码（打印用）
+------------------------
+1. 用浏览器打开本文件夹里的「qr-print.html」（可与 index 一样用 python -m http.server 后访问 /qr-print.html，需联网加载二维码库）。
+2. 在「页面根地址」填入你的 GitHub Pages 地址，例如：https://你的用户名.github.io/你的仓库名/
+3. 点「生成二维码」，会生成：
+   - ① Scan for Support → 网址带 ?entry=support
+   - ② Scan for How-To Video → 网址带 ?entry=guide
+4. 点「打印本页」或截图交给印厂；丝印旁分别印英文 Scan for Support / Scan for How-To Video，码体建议 ≥15×15mm。
+
+根地址会保存在本机浏览器 localStorage，下次打开可自动带出（换电脑需重填）。
+
+丝印用 PNG 二维码（可直接交给印厂）
+------------------------
+已生成在 assets 文件夹（若你改过 site-base-url.txt，请双击「生成二维码图片.bat」重新生成）：
+
+  assets/qr-entry-support.png   — 售后入口（?entry=support）
+  assets/qr-entry-guide.png     — 教程入口（?entry=guide）
+  assets/qr-encoded-urls.txt    — 当前 PNG 里编码的完整网址（便于核对）
+
+印厂前必做：编辑项目根目录的「site-base-url.txt」，把那一行改成你的真实 GitHub Pages 根地址
+（例如 https://你的用户名.github.io/你的仓库名/），保存后双击「生成二维码图片.bat」，
+再把这个 assets 里的两个 PNG 发给印厂。占位地址印的码扫了打不开。

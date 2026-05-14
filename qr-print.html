@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>售后页二维码（Support / Guide）</title>
+  <style>
+    :root {
+      --ink: #111;
+      --muted: #555;
+      --border: #ddd;
+      --bg: #f6f7f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding: 1rem 1rem 2rem;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    .callout {
+      max-width: 42rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: #e8f4fc;
+      border: 1px solid #b6d9f0;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .callout strong { color: #0d47a1; }
+    .hint { color: var(--muted); font-size: 0.9rem; max-width: 42rem; margin-bottom: 1rem; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+      margin-bottom: 1.25rem;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input[type="url"] {
+      width: min(100%, 36rem);
+      padding: 0.55rem 0.65rem;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    button {
+      padding: 0.55rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: #1e4db7;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: #163a90; }
+    button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #f0f0f0; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      max-width: 720px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1rem;
+    }
+    .card .label-en {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+    .card .url {
+      font-size: 0.72rem;
+      color: var(--muted);
+      word-break: break-all;
+      text-align: left;
+      margin-top: 0.75rem;
+      padding: 0.5rem;
+      background: #f9f9f9;
+      border-radius: 6px;
+    }
+    .q-wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 220px;
+      align-items: center;
+    }
+    .q-wrap img { display: block; }
+    @media print {
+      body { background: #fff; padding: 0.5cm; }
+      .no-print { display: none !important; }
+      .cards { max-width: none; }
+      .card { break-inside: avoid; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>两个二维码（同一页面，不同入口）</h1>
+  <div class="callout no-print">
+    <strong>丝印后不能改的是「网址」；能改的是「这个网址上的网页」。</strong>
+    二维码请印下面生成的两条完整链接。以后只需在本仓库修改 <code>index.html</code> 等文件并推送到
+    GitHub，Pages 更新后客户再扫<strong>同一个码</strong>就会看到新内容，<strong>无需重印二维码</strong>。
+    请勿在确认最终上线地址之前印刷；若将来改名 GitHub 仓库或用户名，链接会变，需重印或另做跳转层。
+  </div>
+  <p class="hint no-print">
+    在下面填写你的 <strong>GitHub Pages 根地址</strong>（与 <code>index.html</code> 所在站点一致），不要带
+    <code>?entry=</code>。示例：<code>https://用户名.github.io/仓库名/</code> 或本地测试
+    <code>http://127.0.0.1:5173/</code>。生成后可用浏览器打印，丝印旁英文建议：<strong>Scan for Support</strong> /
+    <strong>Scan for How-To Video</strong>；二维码边长建议 ≥15×15mm。
+  </p>
+
+  <div class="row no-print">
+    <div>
+      <label for="baseUrl">页面根地址（Base URL）</label>
+      <input
+        id="baseUrl"
+        type="url"
+        placeholder="https://yourname.github.io/your-repo/"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+    <button type="button" id="btnGen">生成二维码</button>
+    <button type="button" id="btnPrint" class="secondary">打印本页</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h2>二维码 ①</h2>
+      <div class="label-en">Scan for Support</div>
+      <div class="q-wrap" id="hostSupport"></div>
+      <div class="url" id="textSupport">填写根地址后点击「生成二维码」</div>
+    </div>
+    <div class="card">
+      <h2>二维码 ②</h2>
+      <div class="label-en">Scan for How-To Video</div>
+      <div class="q-wrap" id="hostGuide"></div>
+      <div class="url" id="textGuide"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      function normalizeBase(raw) {
+        var s = (raw || "").trim();
+        if (!s) return "";
+        s = s.replace(/\s/g, "");
+        if (!/^https?:\/\//i.test(s)) {
+          s = "https://" + s;
+        }
+        if (s.indexOf("/", 8) === -1) s += "/";
+        if (!s.endsWith("/")) s += "/";
+        return s;
+      }
+
+      function fullUrl(base, entry) {
+        var u = base;
+        if (u.indexOf("?") !== -1) {
+          return u + "&entry=" + encodeURIComponent(entry);
+        }
+        return u + "?entry=" + encodeURIComponent(entry);
+      }
+
+      function clearNode(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function render() {
+        var base = normalizeBase(document.getElementById("baseUrl").value);
+        var hostS = document.getElementById("hostSupport");
+        var hostG = document.getElementById("hostGuide");
+        var textS = document.getElementById("textSupport");
+        var textG = document.getElementById("textGuide");
+
+        if (!base) {
+          textS.textContent = "请先填写根地址。";
+          textG.textContent = "";
+          clearNode(hostS);
+          clearNode(hostG);
+          return;
+        }
+
+        var urlSupport = fullUrl(base, "support");
+        var urlGuide = fullUrl(base, "guide");
+        textS.textContent = urlSupport;
+        textG.textContent = urlGuide;
+
+        clearNode(hostS);
+        clearNode(hostG);
+
+        if (typeof QRCode === "undefined") {
+          textS.textContent = "二维码库加载失败，请联网后重试。";
+          return;
+        }
+
+        new QRCode(hostS, {
+          text: urlSupport,
+          width: 220,
+          height: 220,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        new QRCode(hostG, {
+          text: urlGuide,
+          width: 220,
+          height: 220,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+
+      document.getElementById("btnGen").addEventListener("click", render);
+      document.getElementById("btnPrint").addEventListener("click", function () {
+        window.print();
+      });
+
+      try {
+        var saved = localStorage.getItem("qrBaseUrl");
+        if (saved) document.getElementById("baseUrl").value = saved;
+      } catch (e) {}
+
+      document.getElementById("baseUrl").addEventListener("change", function () {
+        try {
+          localStorage.setItem("qrBaseUrl", document.getElementById("baseUrl").value.trim());
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

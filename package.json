@@ -1,0 +1,7 @@
+{
+  "name": "cold-therapy-support-page",
+  "private": true,
+  "scripts": {
+    "preview": "python -m http.server 5173"
+  }
+}

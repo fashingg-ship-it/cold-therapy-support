@@ -1,0 +1,42 @@
+Google 表单 — 当前线上版本（与 index.html 中 GOOGLE_FORM_URL 一致）
+================================================================
+
+公开填写链接（已写入 index.html，带英文界面参数 hl=en）：
+https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en
+
+若你以后在 Google 里「复制新表单」导致链接变化，请把新链接替换 index.html 里 CONFIG 的 GOOGLE_FORM_URL。
+
+================================================================
+【当前字段（与公开页一致）】
+
+1) Full Name * — 简答题
+
+2) Email Address * — 简答题
+   说明：We'll use this email to follow up on your support request.
+
+3) Order Number * — 简答题
+   说明：Format is often three groups with dashes, e.g. 123-4567890-1234567.
+
+4) Issue Type * — 下拉
+   Defective / Missing Parts / Not Working / Other
+
+5) Issue Description ( Optional ) — 段落
+   说明：Max 300 characters
+   （建议在题目设置里保留「回应验证」最多 300 字符，与文案一致。）
+
+================================================================
+【设置自检（扫码客户能填）】
+
+- 设置 → 回复：勿限制为仅组织内；勿要求必须登录 Google 才能填写（以你界面实际选项为准）。
+- 发送 → 链接：知道链接的任何人可填写。
+
+================================================================
+【提交数据在哪里】
+
+- 打开该表单 → 顶部「回复」查看每条记录。
+- 建议「在表格中查看 / 关联到表格」，自动写入 Google 表格便于筛选与备份。
+
+================================================================
+【无法关闭的 Google 提示】
+
+未登录时页顶可能出现「登录 Google 即可保存进度」类提示，属 Google 产品行为，一般无法在表单设置里彻底关闭；不影响多数场景下匿名填完并提交。
