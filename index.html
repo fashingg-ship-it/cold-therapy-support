@@ -102,6 +102,11 @@
       box-shadow: var(--shadow);
     }
 
+    #guide {
+      padding-bottom: 0;
+      overflow: hidden;
+    }
+
     section.is-target {
       outline: 3px solid rgba(30, 77, 183, 0.35);
       outline-offset: 2px;
@@ -163,24 +168,28 @@
     }
 
     .collage-wrap {
-      margin-top: 1rem;
+      margin: 1rem -1.1rem 0;
+    }
+
+    .collage-wrap figure {
+      margin: 0;
     }
 
     .collage-img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
+      border: 0;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
     }
 
     .collage-fallback {
       display: none;
       align-items: center;
       justify-content: center;
-      min-height: 200px;
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
+      min-height: 220px;
+      border-top: 1px dashed var(--border);
       background: #e8ecf1;
     }
 
