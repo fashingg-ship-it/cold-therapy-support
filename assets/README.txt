@@ -2,6 +2,10 @@ Product photo (lifestyle / in-use scene on the support page):
 
   cold-therapy-in-use.png
 
+Tutorial video (Watch Video button):
+
+  ice-machine-for-shoulder.mp4
+
 Replace this file if you want a different image; then update `src` in index.html if you change the filename.
 
 Recommended: PNG or JPEG, width 800–1200px, compressed for mobile.
