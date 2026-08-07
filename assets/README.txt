@@ -2,13 +2,19 @@ Product photo (optional video poster only):
 
   cold-therapy-in-use.png
 
+Quick visual steps (2x2 grid; tap to enlarge):
+
+  quick-step-1.jpg  (Add Ice & Water)
+  quick-step-2.jpg  (Place Pump in Bucket)
+  quick-step-3.jpg  (Wear & Secure)
+  quick-step-4.jpg  (Set & Start)
+
+Source PNGs in project root (1.png–4.png) are ignored by git; page uses compressed JPGs above.
+
 Tutorial video (Watch Video button):
 
   ice-machine-for-shoulder.mp4
   (720p H.264 web-optimized; keep clarity, smaller bitrate for mobile)
-
-The support page no longer shows a lifestyle scene image below the video.
-Poster still uses cold-therapy-in-use.png until you set another frame.
 
 Recommended: PNG or JPEG, width 800–1200px, compressed for mobile.
 

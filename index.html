@@ -167,6 +167,139 @@
       background: #e0e7ff;
     }
 
+    .steps-intro {
+      margin: 0 0 0.65rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin: 0 0 1rem;
+    }
+
+    .step-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #eef2f6;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .step-tile:focus-visible {
+      outline: 3px solid rgba(30, 77, 183, 0.45);
+      outline-offset: 2px;
+    }
+
+    .step-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .step-tile.is-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-style: dashed;
+      background: #f3f6f9;
+    }
+
+    .step-tile.is-empty img {
+      display: none;
+    }
+
+    .step-ph {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .step-badge {
+      position: absolute;
+      top: 0.4rem;
+      left: 0.4rem;
+      min-width: 1.35rem;
+      height: 1.35rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(10, 14, 20, 0.86);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      width: min(100%, 720px);
+      max-height: 90vh;
+    }
+
+    .lightbox-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #111;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -0.55rem;
+      right: -0.55rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border: none;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-caption {
+      margin: 0.65rem 0 0;
+      color: #e8eef7;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
     .video-wrap {
       margin: 1rem -1.1rem 0;
       background: #000;
@@ -221,7 +354,28 @@
 
     <section id="guide" aria-labelledby="guide-heading">
       <h2 id="guide-heading">Quick start</h2>
-      <p>Watch the full setup walkthrough.</p>
+      <p>Tap a step for a larger view, or watch the full setup walkthrough.</p>
+
+      <p class="steps-intro">Quick visual steps</p>
+      <div class="steps-grid" id="quick-steps" aria-label="Quick start steps">
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-1.jpg" data-full="assets/quick-step-1.jpg" data-caption="Step 1 — Add Ice & Water" aria-label="Open step 1: Add Ice and Water">
+          <img alt="" />
+          <span class="step-ph">Step 1</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-2.jpg" data-full="assets/quick-step-2.jpg" data-caption="Step 2 — Place Pump in Bucket" aria-label="Open step 2: Place Pump in Bucket">
+          <img alt="" />
+          <span class="step-ph">Step 2</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-3.jpg" data-full="assets/quick-step-3.jpg" data-caption="Step 3 — Wear & Secure" aria-label="Open step 3: Wear and Secure">
+          <img alt="" />
+          <span class="step-ph">Step 3</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-4.jpg" data-full="assets/quick-step-4.jpg" data-caption="Step 4 — Set & Start" aria-label="Open step 4: Set and Start">
+          <img alt="" />
+          <span class="step-ph">Step 4</span>
+        </button>
+      </div>
+
       <div class="btn-row">
         <a id="btn-youtube" class="btn btn-primary" href="#setup-video">Watch Video</a>
         <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
@@ -240,6 +394,14 @@
       </div>
     </section>
 
+    <div id="lightbox" class="lightbox" hidden aria-hidden="true">
+      <div class="lightbox-inner">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <img id="lightbox-img" alt="" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
     <section id="support" aria-labelledby="support-heading">
       <h2 id="support-heading">Support request</h2>
       <p>
@@ -254,7 +416,7 @@
     <div class="badges">
       <div class="badge badge--warranty">
         <strong>Warranty</strong>
-        Warranty coverage begins on the date you receive the product.
+        12-month warranty coverage begins on the date you receive the product.
       </div>
       <div class="badge">
         <strong>Response time</strong>
@@ -361,6 +523,63 @@
           pulseTarget("guide");
         });
       }
+
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxCaption = document.getElementById("lightbox-caption");
+      var lightboxClose = document.getElementById("lightbox-close");
+
+      function openLightbox(src, caption) {
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || "";
+        lightboxCaption.textContent = caption || "";
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImg.removeAttribute("src");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".step-tile").forEach(function (tile) {
+        var img = tile.querySelector("img");
+        var thumb = tile.getAttribute("data-thumb");
+        var full = tile.getAttribute("data-full") || thumb;
+        var caption = tile.getAttribute("data-caption") || "";
+
+        if (img && thumb) {
+          img.alt = caption;
+          img.addEventListener("load", function () {
+            tile.classList.remove("is-empty");
+          });
+          img.addEventListener("error", function () {
+            tile.classList.add("is-empty");
+          });
+          img.src = thumb;
+        }
+
+        tile.addEventListener("click", function () {
+          if (tile.classList.contains("is-empty")) return;
+          openLightbox(full, caption);
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+          closeLightbox();
+        }
+      });
     })();
   </script>
 </body>
