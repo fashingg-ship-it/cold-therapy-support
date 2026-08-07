@@ -42,7 +42,7 @@
 
     .hero {
       text-align: center;
-      padding: 0.5rem 0 1.25rem;
+      padding: 0.35rem 0 1rem;
     }
 
     .hero h1 {
@@ -62,7 +62,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
-      margin-bottom: 1.5rem;
+      margin: 1rem 0 0;
     }
 
     .badge {
@@ -181,48 +181,11 @@
       background: #000;
     }
 
-    .collage-wrap {
-      margin: 1rem -1.1rem 0;
-    }
-
-    .collage-wrap figure {
-      margin: 0;
-    }
-
-    .collage-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 0;
-      border-top: 1px solid var(--border);
-      border-radius: 0;
-    }
-
-    .collage-fallback {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      min-height: 220px;
-      border-top: 1px dashed var(--border);
-      background: #e8ecf1;
-    }
-
-    .collage-fallback.show {
-      display: flex;
-    }
-
-    .collage-fallback span {
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 1rem;
-      text-align: center;
-    }
-
     footer {
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
-      padding: 0.5rem 0 0;
+      padding: 0.75rem 0 0;
       line-height: 1.55;
     }
 
@@ -256,17 +219,6 @@
       <p id="page-sub">Support &amp; quick start</p>
     </div>
 
-    <div class="badges">
-      <div class="badge badge--warranty">
-        <strong>Warranty</strong>
-        Warranty coverage begins on the date you receive the product.
-      </div>
-      <div class="badge">
-        <strong>Response time</strong>
-        Most issues receive a first response within 24 business hours.
-      </div>
-    </div>
-
     <section id="guide" aria-labelledby="guide-heading">
       <h2 id="guide-heading">Quick start</h2>
       <p>Watch the full setup walkthrough.</p>
@@ -274,7 +226,6 @@
         <a id="btn-youtube" class="btn btn-primary" href="#setup-video">Watch Video</a>
         <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
       </div>
-      <p class="fineprint">For warranty questions, you can find your purchase record in your Amazon order history.</p>
       <div class="video-wrap" id="setup-video">
         <video
           id="setup-player"
@@ -287,21 +238,6 @@
           Your browser does not support this video.
         </video>
       </div>
-      <div class="collage-wrap">
-        <figure>
-          <img
-            id="collage-img"
-            class="collage-img"
-            src="assets/cold-therapy-in-use.png"
-            alt="Cold Therapy System in use at home."
-            loading="lazy"
-            decoding="async"
-          />
-          <div id="collage-fallback" class="collage-fallback" aria-hidden="true">
-            <span>Add assets/cold-therapy-in-use.png (one image)</span>
-          </div>
-        </figure>
-      </div>
     </section>
 
     <section id="support" aria-labelledby="support-heading">
@@ -312,7 +248,19 @@
       <div class="btn-row">
         <a id="btn-form" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Submit a Request</a>
       </div>
+      <p class="fineprint">For warranty questions, you can find your purchase record in your Amazon order history.</p>
     </section>
+
+    <div class="badges">
+      <div class="badge badge--warranty">
+        <strong>Warranty</strong>
+        Warranty coverage begins on the date you receive the product.
+      </div>
+      <div class="badge">
+        <strong>Response time</strong>
+        Most issues receive a first response within 24 business hours.
+      </div>
+    </div>
 
     <footer>
       <p>We respect your privacy. Your data is used solely to assist with your support request.</p>
@@ -412,16 +360,6 @@
         window.requestAnimationFrame(function () {
           pulseTarget("guide");
         });
-      }
-
-      var collageImg = document.getElementById("collage-img");
-      var collageFb = document.getElementById("collage-fallback");
-      collageImg.addEventListener("error", function () {
-        collageImg.style.display = "none";
-        collageFb.classList.add("show");
-      });
-      if (collageImg.complete && collageImg.naturalWidth === 0) {
-        collageImg.dispatchEvent(new Event("error"));
       }
     })();
   </script>

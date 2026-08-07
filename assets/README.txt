@@ -1,4 +1,4 @@
-Product photo (lifestyle / in-use scene on the support page):
+Product photo (optional video poster only):
 
   cold-therapy-in-use.png
 
@@ -7,7 +7,8 @@ Tutorial video (Watch Video button):
   ice-machine-for-shoulder.mp4
   (720p H.264 web-optimized; keep clarity, smaller bitrate for mobile)
 
-Replace this file if you want a different image; then update `src` in index.html if you change the filename.
+The support page no longer shows a lifestyle scene image below the video.
+Poster still uses cold-therapy-in-use.png until you set another frame.
 
 Recommended: PNG or JPEG, width 800–1200px, compressed for mobile.
 
