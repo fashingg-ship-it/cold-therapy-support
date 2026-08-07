@@ -5,6 +5,7 @@ Product photo (lifestyle / in-use scene on the support page):
 Tutorial video (Watch Video button):
 
   ice-machine-for-shoulder.mp4
+  (720p H.264 web-optimized; keep clarity, smaller bitrate for mobile)
 
 Replace this file if you want a different image; then update `src` in index.html if you change the filename.
 

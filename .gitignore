@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+assets/*.source.mp4
+assets/202608071944.png
+assets/cold-therapy-bag 20260717.jpg
