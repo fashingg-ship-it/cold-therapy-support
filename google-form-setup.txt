@@ -31,6 +31,24 @@ https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskP
 - 发送 → 链接：知道链接的任何人可填写。
 
 ================================================================
+【提交后确认文案（Settings → Presentation → Confirmation message）】
+
+推荐英文（与落地页一致，可直接粘贴）：
+
+Got it — your request is in our queue!
+We'll zip back to you as fast as a cold pack on a sore shoulder —
+usually within 24 business hours.
+
+备选（更短）：
+
+Request received! Our support team is already cooling this down —
+expect a reply ASAP (typically within 24 business hours).
+
+设置路径：
+Google 表单 → 设置（齿轮）→ 演示 / Presentation → 确认消息 / Confirmation message
+粘贴上文后保存。若界面仍显示中文，可把表单语言改成 English，或在确认消息里用英文（多数客户扫英文站会看到这段）。
+
+================================================================
 【提交数据在哪里】
 
 - 打开该表单 → 顶部「回复」查看每条记录。

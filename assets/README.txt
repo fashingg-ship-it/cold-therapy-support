@@ -4,10 +4,8 @@ Product photo (optional video poster only):
 
 Quick visual steps (2x2 grid; tap to enlarge):
 
-  quick-step-1.jpg  (Add Ice & Water)
-  quick-step-2.jpg  (Place Pump in Bucket)
-  quick-step-3.jpg  (Wear & Secure)
-  quick-step-4.jpg  (Set & Start)
+  quick-step-1.jpg … quick-step-4.jpg       (grid thumbnails)
+  quick-step-1-full.jpg … quick-step-4-full.jpg  (lightbox / pinch-zoom)
 
 Source PNGs in project root (1.png–4.png) are ignored by git; page uses compressed JPGs above.
 

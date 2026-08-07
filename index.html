@@ -317,41 +317,67 @@
       inset: 0;
       z-index: 1000;
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem 2.75rem;
-      background: rgba(10, 14, 20, 0.86);
-      touch-action: pan-y;
+      flex-direction: column;
+      background: rgba(8, 12, 18, 0.94);
+      touch-action: none;
     }
 
     .lightbox.is-open {
       display: flex;
     }
 
-    .lightbox-inner {
+    .lightbox-toolbar {
       position: relative;
-      width: min(100%, 720px);
-      max-height: 90vh;
-      user-select: none;
+      z-index: 3;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      padding-top: calc(0.65rem + env(safe-area-inset-top, 0px));
     }
 
-    .lightbox-inner img {
-      display: block;
+    .lightbox-toolbar .lightbox-nav {
+      position: static;
+      transform: none;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
       width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .lightbox-stage.is-panning {
+      cursor: grabbing;
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
-      max-height: 78vh;
       object-fit: contain;
-      border-radius: 10px;
       background: #111;
-      pointer-events: none;
+      border-radius: 0;
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .lightbox-close {
-      position: absolute;
-      top: -0.55rem;
-      right: -0.55rem;
-      width: 2.25rem;
-      height: 2.25rem;
+      width: 2.4rem;
+      height: 2.4rem;
       border: none;
       border-radius: 999px;
       background: #fff;
@@ -360,13 +386,9 @@
       line-height: 1;
       cursor: pointer;
       box-shadow: var(--shadow);
-      z-index: 2;
     }
 
     .lightbox-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
       width: 2.4rem;
       height: 2.4rem;
       border: none;
@@ -377,7 +399,6 @@
       line-height: 1;
       cursor: pointer;
       box-shadow: var(--shadow);
-      z-index: 2;
     }
 
     .lightbox-nav:disabled {
@@ -385,25 +406,21 @@
       cursor: default;
     }
 
-    .lightbox-prev {
-      left: -0.15rem;
-    }
-
-    .lightbox-next {
-      right: -0.15rem;
+    .lightbox-meta {
+      flex: 0 0 auto;
+      padding: 0.55rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+      text-align: center;
     }
 
     .lightbox-caption {
-      margin: 0.65rem 0 0;
+      margin: 0;
       color: #e8eef7;
-      text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .lightbox-hint {
-      margin: 0.35rem 0 0;
-      color: rgba(232, 238, 247, 0.7);
-      text-align: center;
+      margin: 0.3rem 0 0;
+      color: rgba(232, 238, 247, 0.72);
       font-size: 0.75rem;
     }
 
@@ -467,19 +484,19 @@
       </div>
 
       <div class="steps-grid" id="quick-steps" aria-label="Quick start steps">
-        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-1.jpg" data-full="assets/quick-step-1.jpg" data-caption="Step 1 — Add Ice & Water" aria-label="Open step 1: Add Ice and Water">
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-1.jpg" data-full="assets/quick-step-1-full.jpg" data-caption="Step 1 — Add Ice & Water" aria-label="Open step 1: Add Ice and Water">
           <img alt="" />
           <span class="step-ph">Step 1</span>
         </button>
-        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-2.jpg" data-full="assets/quick-step-2.jpg" data-caption="Step 2 — Place Pump in Bucket" aria-label="Open step 2: Place Pump in Bucket">
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-2.jpg" data-full="assets/quick-step-2-full.jpg" data-caption="Step 2 — Place Pump in Bucket" aria-label="Open step 2: Place Pump in Bucket">
           <img alt="" />
           <span class="step-ph">Step 2</span>
         </button>
-        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-3.jpg" data-full="assets/quick-step-3.jpg" data-caption="Step 3 — Wear & Secure" aria-label="Open step 3: Wear and Secure">
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-3.jpg" data-full="assets/quick-step-3-full.jpg" data-caption="Step 3 — Wear & Secure" aria-label="Open step 3: Wear and Secure">
           <img alt="" />
           <span class="step-ph">Step 3</span>
         </button>
-        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-4.jpg" data-full="assets/quick-step-4.jpg" data-caption="Step 4 — Set & Start" aria-label="Open step 4: Set and Start">
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-4.jpg" data-full="assets/quick-step-4-full.jpg" data-caption="Step 4 — Set & Start" aria-label="Open step 4: Set and Start">
           <img alt="" />
           <span class="step-ph">Step 4</span>
         </button>
@@ -504,13 +521,17 @@
     </section>
 
     <div id="lightbox" class="lightbox" hidden aria-hidden="true">
-      <div class="lightbox-inner" id="lightbox-inner">
+      <div class="lightbox-toolbar">
+        <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Previous step">&#8249;</button>
         <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous step">&#8249;</button>
-        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next step">&#8250;</button>
+        <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Next step">&#8250;</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
         <img id="lightbox-img" alt="" />
+      </div>
+      <div class="lightbox-meta">
         <p class="lightbox-caption" id="lightbox-caption"></p>
-        <p class="lightbox-hint">Swipe left / right for more steps</p>
+        <p class="lightbox-hint">Pinch to zoom · Double-tap · Swipe for next step</p>
       </div>
     </div>
 
@@ -642,7 +663,7 @@
       }
 
       var lightbox = document.getElementById("lightbox");
-      var lightboxInner = document.getElementById("lightbox-inner");
+      var lightboxStage = document.getElementById("lightbox-stage");
       var lightboxImg = document.getElementById("lightbox-img");
       var lightboxCaption = document.getElementById("lightbox-caption");
       var lightboxClose = document.getElementById("lightbox-close");
@@ -650,13 +671,63 @@
       var lightboxNext = document.getElementById("lightbox-next");
       var stepItems = [];
       var stepIndex = 0;
-      var touchStartX = 0;
-      var touchStartY = 0;
+
+      var scale = 1;
+      var tx = 0;
+      var ty = 0;
+      var minScale = 1;
+      var maxScale = 4;
+      var pointers = new Map();
+      var pinchStartDist = 0;
+      var pinchStartScale = 1;
+      var panStartX = 0;
+      var panStartY = 0;
+      var panOriginX = 0;
+      var panOriginY = 0;
+      var lastTapTime = 0;
+      var swipeStartX = 0;
+      var swipeStartY = 0;
+      var swipeTracking = false;
+
+      function applyTransform() {
+        lightboxImg.style.transform =
+          "translate3d(" + tx + "px," + ty + "px,0) scale(" + scale + ")";
+      }
+
+      function resetZoom() {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        applyTransform();
+      }
+
+      function clampPan() {
+        if (scale <= 1.01) {
+          tx = 0;
+          ty = 0;
+          return;
+        }
+        var maxX = (lightboxStage.clientWidth * (scale - 1)) / 2;
+        var maxY = (lightboxStage.clientHeight * (scale - 1)) / 2;
+        if (tx > maxX) tx = maxX;
+        if (tx < -maxX) tx = -maxX;
+        if (ty > maxY) ty = maxY;
+        if (ty < -maxY) ty = -maxY;
+      }
+
+      function pointerDistance() {
+        var pts = Array.from(pointers.values());
+        if (pts.length < 2) return 0;
+        var dx = pts[0].x - pts[1].x;
+        var dy = pts[0].y - pts[1].y;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
 
       function showStep(index) {
         if (!stepItems.length) return;
         stepIndex = (index + stepItems.length) % stepItems.length;
         var item = stepItems[stepIndex];
+        resetZoom();
         lightboxImg.src = item.full;
         lightboxImg.alt = item.caption || "";
         lightboxCaption.textContent = item.caption || "";
@@ -678,6 +749,8 @@
         lightbox.hidden = true;
         lightbox.setAttribute("aria-hidden", "true");
         lightboxImg.removeAttribute("src");
+        resetZoom();
+        pointers.clear();
         document.body.style.overflow = "";
       }
 
@@ -718,38 +791,127 @@
         e.stopPropagation();
         closeLightbox();
       });
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) closeLightbox();
+
+      lightboxStage.addEventListener(
+        "wheel",
+        function (e) {
+          if (!lightbox.classList.contains("is-open")) return;
+          e.preventDefault();
+          var next = scale * (e.deltaY < 0 ? 1.12 : 0.9);
+          scale = Math.min(maxScale, Math.max(minScale, next));
+          if (scale <= 1.01) {
+            scale = 1;
+            tx = 0;
+            ty = 0;
+          }
+          clampPan();
+          applyTransform();
+        },
+        { passive: false }
+      );
+
+      lightboxStage.addEventListener("pointerdown", function (e) {
+        lightboxStage.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 1) {
+          panStartX = e.clientX;
+          panStartY = e.clientY;
+          panOriginX = tx;
+          panOriginY = ty;
+          swipeStartX = e.clientX;
+          swipeStartY = e.clientY;
+          swipeTracking = scale <= 1.01;
+          lightboxStage.classList.add("is-panning");
+
+          var now = Date.now();
+          if (now - lastTapTime < 280) {
+            if (scale > 1.05) {
+              resetZoom();
+            } else {
+              scale = 2.4;
+              tx = 0;
+              ty = 0;
+              applyTransform();
+            }
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        } else if (pointers.size === 2) {
+          swipeTracking = false;
+          pinchStartDist = pointerDistance();
+          pinchStartScale = scale;
+        }
       });
 
-      lightboxInner.addEventListener(
-        "touchstart",
-        function (e) {
-          if (!e.changedTouches || !e.changedTouches.length) return;
-          touchStartX = e.changedTouches[0].clientX;
-          touchStartY = e.changedTouches[0].clientY;
-        },
-        { passive: true }
-      );
+      lightboxStage.addEventListener("pointermove", function (e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-      lightboxInner.addEventListener(
-        "touchend",
-        function (e) {
-          if (!e.changedTouches || !e.changedTouches.length) return;
-          var dx = e.changedTouches[0].clientX - touchStartX;
-          var dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-          if (dx < 0) showStep(stepIndex + 1);
-          else showStep(stepIndex - 1);
-        },
-        { passive: true }
-      );
+        if (pointers.size === 2 && pinchStartDist > 0) {
+          var dist = pointerDistance();
+          scale = Math.min(
+            maxScale,
+            Math.max(minScale, pinchStartScale * (dist / pinchStartDist))
+          );
+          clampPan();
+          applyTransform();
+          return;
+        }
+
+        if (pointers.size === 1 && scale > 1.01) {
+          tx = panOriginX + (e.clientX - panStartX);
+          ty = panOriginY + (e.clientY - panStartY);
+          clampPan();
+          applyTransform();
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointers.has(e.pointerId)) return;
+        var wasSwipe = swipeTracking && pointers.size === 1 && scale <= 1.01;
+        var dx = e.clientX - swipeStartX;
+        var dy = e.clientY - swipeStartY;
+        pointers.delete(e.pointerId);
+
+        if (pointers.size < 2) {
+          pinchStartDist = 0;
+        }
+        if (pointers.size === 0) {
+          lightboxStage.classList.remove("is-panning");
+          if (wasSwipe && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) showStep(stepIndex + 1);
+            else showStep(stepIndex - 1);
+          }
+          swipeTracking = false;
+        }
+      }
+
+      lightboxStage.addEventListener("pointerup", endPointer);
+      lightboxStage.addEventListener("pointercancel", endPointer);
+      lightboxStage.addEventListener("pointerleave", function (e) {
+        if (pointers.has(e.pointerId)) endPointer(e);
+      });
 
       document.addEventListener("keydown", function (e) {
         if (!lightbox.classList.contains("is-open")) return;
         if (e.key === "Escape") closeLightbox();
         if (e.key === "ArrowLeft") showStep(stepIndex - 1);
         if (e.key === "ArrowRight") showStep(stepIndex + 1);
+        if (e.key === "+" || e.key === "=") {
+          scale = Math.min(maxScale, scale * 1.2);
+          clampPan();
+          applyTransform();
+        }
+        if (e.key === "-") {
+          scale = Math.max(minScale, scale / 1.2);
+          if (scale <= 1.01) resetZoom();
+          else {
+            clampPan();
+            applyTransform();
+          }
+        }
       });
     })();
   </script>
