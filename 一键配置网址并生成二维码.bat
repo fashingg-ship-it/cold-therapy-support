@@ -5,6 +5,18 @@ echo.
 echo === 配置 GitHub Pages 根地址并重新生成两个二维码 PNG ===
 echo （用于解决手机扫码 404：占位域名必须换成你的真实地址）
 echo.
+if exist "assets\SILK_PRINT_LOCKED.txt" (
+  echo 【已锁定】丝印二维码已印到产品上，禁止覆盖 PNG。
+  echo 当前锁定文件：assets\qr-entry-support.png / assets\qr-entry-guide.png
+  echo 核对编码网址：assets\qr-encoded-urls.txt
+  echo.
+  echo 可继续改网站内容并 push；不要改已印码对应的根地址/表单链接。
+  echo 若必须重新生成（需重印产品），请手动运行：
+  echo   python generate_qr_pngs.py --force
+  echo.
+  pause
+  exit /b 2
+)
 echo 示例：用户名 zhangsan  仓库名 cold-machine-code
 echo 则根地址为 https://zhangsan.github.io/cold-machine-code/
 echo.

@@ -3,6 +3,9 @@
 
 - Support PNG: encodes URL from support-qr-url.txt (default: Google Form).
 - Guide PNG: encodes GitHub Pages base from site-base-url.txt + ?entry=guide.
+
+Silk-print lock: if assets/SILK_PRINT_LOCKED.txt exists, PNG overwrite is refused
+unless you pass --force (do NOT do this after codes are already printed on products).
 """
 from __future__ import annotations
 
@@ -19,6 +22,9 @@ SUPPORT_FILE = ROOT / "support-qr-url.txt"
 OUT_SUPPORT = ROOT / "assets" / "qr-entry-support.png"
 OUT_GUIDE = ROOT / "assets" / "qr-entry-guide.png"
 OUT_README = ROOT / "assets" / "qr-encoded-urls.txt"
+LOCK_FILE = ROOT / "assets" / "SILK_PRINT_LOCKED.txt"
+
+LOCKED_PNGS = (OUT_SUPPORT, OUT_GUIDE)
 
 
 def first_url_line(path: Path) -> str:
@@ -34,8 +40,9 @@ def first_url_line(path: Path) -> str:
 
 
 def read_base_url() -> str:
-    if len(sys.argv) >= 2 and sys.argv[1].strip().lower() not in ("", "-h", "--help"):
-        return normalize_base(sys.argv[1].strip())
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if args and args[0].strip().lower() not in ("", "-h", "--help"):
+        return normalize_base(args[0].strip())
     return normalize_base(first_url_line(SITE_FILE))
 
 
@@ -53,8 +60,25 @@ def full_url(base: str, entry: str) -> str:
     return f"{b}/?entry={entry}"
 
 
+def is_force() -> bool:
+    return "--force" in sys.argv[1:]
+
+
+def is_silk_locked() -> bool:
+    return LOCK_FILE.is_file()
+
+
+def clear_read_only(path: Path) -> None:
+    if path.is_file():
+        try:
+            path.chmod(path.stat().st_mode | 0o222)
+        except OSError:
+            pass
+
+
 def write_png(path: Path, data: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    clear_read_only(path)
     qr = qrcode.QRCode(
         version=None,
         error_correction=ERROR_CORRECT_H,
@@ -67,7 +91,40 @@ def write_png(path: Path, data: str) -> None:
     img.save(path)
 
 
+def refuse_if_locked() -> None:
+    if not is_silk_locked():
+        return
+    if is_force():
+        print(
+            "WARNING: --force overrides silk-print lock. "
+            "Existing product prints will NOT match new PNGs."
+        )
+        return
+    print("REFUSED — silk-print QR PNGs are locked (already printed on products).")
+    print()
+    print("Locked files (do not change):")
+    for p in LOCKED_PNGS:
+        print(f"  {p}")
+    print()
+    print(f"Lock marker: {LOCK_FILE}")
+    print("Encoded URLs reference: assets/qr-encoded-urls.txt")
+    print()
+    print("You may still edit the website (index.html) and push — guide QR stays valid.")
+    print("To intentionally regenerate (requires reprinting products), pass --force:")
+    print("  python generate_qr_pngs.py --force")
+    sys.exit(2)
+
+
 def main() -> None:
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(
+            "Usage: python generate_qr_pngs.py [base-url] [--force]\n"
+            "  Without --force: refuses overwrite when assets/SILK_PRINT_LOCKED.txt exists."
+        )
+        return
+
+    refuse_if_locked()
+
     base = read_base_url()
     u_support = first_url_line(SUPPORT_FILE)
     u_guide = full_url(base, "guide")

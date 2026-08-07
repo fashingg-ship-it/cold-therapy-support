@@ -1,4 +1,5 @@
-These URLs are encoded inside the PNG files (for silk print verification):
+These URLs are encoded inside the PNG files (for silk print verification).
+LOCKED — already silk-printed on products; do not regenerate.
 
 qr-entry-support.png (opens Google Form directly)
   https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en

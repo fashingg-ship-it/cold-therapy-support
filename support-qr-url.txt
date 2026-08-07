@@ -1,3 +1,4 @@
 # 售后二维码（qr-entry-support.png）直接指向的链接，一般为 Google 表单。
-# 换表单时只改本行并重新运行：python generate_qr_pngs.py
+# 【已丝印锁定】不要改本行并重生成 PNG，否则需重印产品。
+# 若必须换表单并重印：改本行后运行 python generate_qr_pngs.py --force
 https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en

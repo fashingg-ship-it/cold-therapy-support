@@ -1,2 +1,3 @@
 # 线上 GitHub Pages 根地址（与丝印二维码一致）
+# 【已丝印锁定】勿改此地址并重生成 guide PNG，否则需重印产品。
 https://fashingg-ship-it.github.io/cold-therapy-support/

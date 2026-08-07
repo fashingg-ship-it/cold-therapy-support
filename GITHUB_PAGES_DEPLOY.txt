@@ -32,9 +32,12 @@
 
 四、生成可印刷的二维码
 ------------------------
-双击运行：一键配置网址并生成二维码.bat（或改好 site-base-url.txt 后运行 生成二维码图片.bat）。
+【当前状态】两个 PNG 已丝印到产品并锁定（assets/SILK_PRINT_LOCKED.txt）。
+日常勿再运行生成脚本；改网站内容 push 即可。
 
-- qr-entry-support.png：扫后直接打开 Google 表单（地址在 support-qr-url.txt，换表单只改该文件并重生成）。
+若将来重印：删除锁定标记或使用 python generate_qr_pngs.py --force。
+
+- qr-entry-support.png：扫后直接打开 Google 表单（地址在 support-qr-url.txt）。
 - qr-entry-guide.png：扫后打开网站 Quick start 区块（?entry=guide）。
 
-用手机扫两个 PNG 测试，确认后再交给印厂。
+核对编码网址见 assets/qr-encoded-urls.txt。

@@ -1,0 +1,29 @@
+SILK PRINT LOCKED — DO NOT OVERWRITE
+====================================
+
+The following PNG files are already silk-printed on physical products.
+Do NOT regenerate or replace them, or printed packs will scan to a different code.
+
+  qr-entry-support.png
+  qr-entry-guide.png
+
+Locked-encoded URLs (also listed in qr-encoded-urls.txt):
+
+  Support -> Google Form in ../support-qr-url.txt
+             (must stay identical to what is inside qr-entry-support.png)
+
+  Guide   -> GitHub Pages base in ../site-base-url.txt + ?entry=guide
+             (must stay identical to what is inside qr-entry-guide.png)
+
+Safe to change without reprinting:
+  - Website content (index.html, images, copy) via git push
+    as long as the GitHub Pages path does not change.
+
+Unsafe / requires product reprint:
+  - Changing support-qr-url.txt and regenerating support PNG
+  - Changing site-base-url.txt / repo path and regenerating guide PNG
+  - Running: python generate_qr_pngs.py --force
+
+To unlock intentionally (only if you will reprint products):
+  1. Delete this file: assets/SILK_PRINT_LOCKED.txt
+  2. Or run: python generate_qr_pngs.py --force
