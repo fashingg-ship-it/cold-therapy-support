@@ -167,6 +167,20 @@
       background: #e0e7ff;
     }
 
+    .video-wrap {
+      margin: 1rem -1.1rem 0;
+      background: #000;
+      border-top: 1px solid var(--border);
+    }
+
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      background: #000;
+    }
+
     .collage-wrap {
       margin: 1rem -1.1rem 0;
     }
@@ -257,10 +271,22 @@
       <h2 id="guide-heading">Quick start</h2>
       <p>Watch the full setup walkthrough.</p>
       <div class="btn-row">
-        <a id="btn-youtube" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Watch Video</a>
+        <a id="btn-youtube" class="btn btn-primary" href="#setup-video">Watch Video</a>
         <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
       </div>
       <p class="fineprint">For warranty questions, you can find your purchase record in your Amazon order history.</p>
+      <div class="video-wrap" id="setup-video">
+        <video
+          id="setup-player"
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/cold-therapy-in-use.png"
+        >
+          <source src="assets/ice-machine-for-shoulder.mp4" type="video/mp4" />
+          Your browser does not support this video.
+        </video>
+      </div>
       <div class="collage-wrap">
         <figure>
           <img
@@ -310,6 +336,7 @@
       var manualBtn = document.getElementById("btn-manual");
       var titleEl = document.getElementById("page-title");
       var subEl = document.getElementById("page-sub");
+      var setupPlayer = document.getElementById("setup-player");
 
       function isPlaceholder(url) {
         return !url || url.indexOf("REPLACE_") === 0;
@@ -323,12 +350,28 @@
         formBtn.title = "Set GOOGLE_FORM_URL in index.html";
       }
 
-      if (!isPlaceholder(CONFIG.YOUTUBE_URL)) {
-        ytBtn.href = CONFIG.YOUTUBE_URL;
+      if (!isPlaceholder(CONFIG.YOUTUBE_URL) && setupPlayer) {
+        var videoSrc = CONFIG.YOUTUBE_URL;
+        var sourceEl = setupPlayer.querySelector("source");
+        if (sourceEl) sourceEl.src = videoSrc;
+        setupPlayer.src = videoSrc;
+
+        ytBtn.href = "#setup-video";
+        ytBtn.removeAttribute("target");
+        ytBtn.removeAttribute("rel");
+        ytBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          setupPlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+          var playPromise = setupPlayer.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {});
+          }
+        });
       } else {
         ytBtn.href = "#guide";
         ytBtn.removeAttribute("target");
         ytBtn.title = "Replace YOUTUBE_URL in index.html with your video URL";
+        if (setupPlayer) setupPlayer.parentElement.style.display = "none";
       }
 
       if (!isPlaceholder(CONFIG.MANUAL_PDF_URL)) {
