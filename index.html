@@ -61,36 +61,67 @@
     .badges {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.75rem;
       margin: 1rem 0 0;
     }
 
     .badge {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.85rem 1rem;
-      font-size: 0.9rem;
+      border-radius: calc(var(--radius) + 2px);
+      padding: 1.05rem 1.1rem;
+      font-size: 0.92rem;
       box-shadow: var(--shadow);
     }
 
     .badge--warranty {
-      background: var(--accent-bg);
-      border-color: #c8e6c9;
+      background: linear-gradient(180deg, #eefaf0 0%, #e8f5e9 100%);
+      border-color: #b7dfb9;
       color: var(--accent-text);
     }
 
-    .badge strong {
-      display: block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 16px rgba(30, 77, 183, 0.18);
+      margin-bottom: 0.65rem;
     }
 
-    .badge--warranty strong {
-      color: #2e7d32;
+    .badge-pill--warranty {
+      background: #2e7d32;
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.22);
+    }
+
+    .badge-title {
+      margin: 0 0 0.3rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .badge--warranty .badge-title {
+      color: #1b5e20;
+    }
+
+    .badge-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .badge--warranty .badge-copy {
+      color: #2f6b34;
     }
 
     section {
@@ -119,6 +150,42 @@
 
     section > p {
       margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .section-theme {
+      margin: 0 0 1rem;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 16px rgba(30, 77, 183, 0.22);
+    }
+
+    .theme-pill--support {
+      background: var(--primary);
+    }
+
+    .section-theme h2 {
+      margin: 0.7rem 0 0.4rem;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .section-theme p {
+      margin: 0;
       color: var(--muted);
       font-size: 0.92rem;
     }
@@ -177,7 +244,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.55rem;
-      margin: 0 0 1rem;
+      margin: 0 0 1.15rem;
     }
 
     .step-tile {
@@ -252,8 +319,9 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 1rem 2.75rem;
       background: rgba(10, 14, 20, 0.86);
+      touch-action: pan-y;
     }
 
     .lightbox.is-open {
@@ -264,16 +332,18 @@
       position: relative;
       width: min(100%, 720px);
       max-height: 90vh;
+      user-select: none;
     }
 
     .lightbox-inner img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 90vh;
+      max-height: 78vh;
       object-fit: contain;
       border-radius: 10px;
       background: #111;
+      pointer-events: none;
     }
 
     .lightbox-close {
@@ -290,6 +360,37 @@
       line-height: 1;
       cursor: pointer;
       box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2.4rem;
+      height: 2.4rem;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    .lightbox-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .lightbox-prev {
+      left: -0.15rem;
+    }
+
+    .lightbox-next {
+      right: -0.15rem;
     }
 
     .lightbox-caption {
@@ -297,6 +398,13 @@
       color: #e8eef7;
       text-align: center;
       font-size: 0.9rem;
+    }
+
+    .lightbox-hint {
+      margin: 0.35rem 0 0;
+      color: rgba(232, 238, 247, 0.7);
+      text-align: center;
+      font-size: 0.75rem;
     }
 
     .video-wrap {
@@ -352,10 +460,12 @@
     </div>
 
     <section id="guide" aria-labelledby="guide-heading">
-      <h2 id="guide-heading">Quick start</h2>
-      <p>Tap a step for a larger view, or watch the full setup walkthrough.</p>
+      <div class="section-theme">
+        <span class="theme-pill">Quick start</span>
+        <h2 id="guide-heading">Set up in 4 steps</h2>
+        <p>Tap a step for a larger view, or watch the full setup walkthrough below.</p>
+      </div>
 
-      <p class="steps-intro">Quick visual steps</p>
       <div class="steps-grid" id="quick-steps" aria-label="Quick start steps">
         <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-1.jpg" data-full="assets/quick-step-1.jpg" data-caption="Step 1 — Add Ice & Water" aria-label="Open step 1: Add Ice and Water">
           <img alt="" />
@@ -394,18 +504,24 @@
     </section>
 
     <div id="lightbox" class="lightbox" hidden aria-hidden="true">
-      <div class="lightbox-inner">
+      <div class="lightbox-inner" id="lightbox-inner">
         <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous step">&#8249;</button>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next step">&#8250;</button>
         <img id="lightbox-img" alt="" />
         <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-hint">Swipe left / right for more steps</p>
       </div>
     </div>
 
     <section id="support" aria-labelledby="support-heading">
-      <h2 id="support-heading">Support request</h2>
-      <p>
-        Submit the form with your Amazon order number and issue type. Issue description is optional but helps us resolve faster.
-      </p>
+      <div class="section-theme">
+        <span class="theme-pill theme-pill--support">Support</span>
+        <h2 id="support-heading">Submit a request</h2>
+        <p>
+          Include your Amazon order number and issue type. Issue description is optional but helps us resolve faster.
+        </p>
+      </div>
       <div class="btn-row">
         <a id="btn-form" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Submit a Request</a>
       </div>
@@ -414,12 +530,14 @@
 
     <div class="badges">
       <div class="badge badge--warranty">
-        <strong>Warranty</strong>
-        12-month warranty coverage begins on the date you receive the product.
+        <span class="badge-pill badge-pill--warranty">Warranty</span>
+        <p class="badge-title">12 months covered</p>
+        <p class="badge-copy">Coverage begins on the date you receive the product.</p>
       </div>
       <div class="badge">
-        <strong>Response time</strong>
-        Most issues receive a first response within 24 business hours.
+        <span class="badge-pill">Response time</span>
+        <p class="badge-title">Within 24 business hours</p>
+        <p class="badge-copy">Most issues receive a first response in one business day.</p>
       </div>
     </div>
 
@@ -524,15 +642,31 @@
       }
 
       var lightbox = document.getElementById("lightbox");
+      var lightboxInner = document.getElementById("lightbox-inner");
       var lightboxImg = document.getElementById("lightbox-img");
       var lightboxCaption = document.getElementById("lightbox-caption");
       var lightboxClose = document.getElementById("lightbox-close");
+      var lightboxPrev = document.getElementById("lightbox-prev");
+      var lightboxNext = document.getElementById("lightbox-next");
+      var stepItems = [];
+      var stepIndex = 0;
+      var touchStartX = 0;
+      var touchStartY = 0;
 
-      function openLightbox(src, caption) {
-        if (!src) return;
-        lightboxImg.src = src;
-        lightboxImg.alt = caption || "";
-        lightboxCaption.textContent = caption || "";
+      function showStep(index) {
+        if (!stepItems.length) return;
+        stepIndex = (index + stepItems.length) % stepItems.length;
+        var item = stepItems[stepIndex];
+        lightboxImg.src = item.full;
+        lightboxImg.alt = item.caption || "";
+        lightboxCaption.textContent = item.caption || "";
+        lightboxPrev.disabled = stepItems.length < 2;
+        lightboxNext.disabled = stepItems.length < 2;
+      }
+
+      function openLightbox(index) {
+        if (!stepItems.length) return;
+        showStep(index);
         lightbox.hidden = false;
         lightbox.classList.add("is-open");
         lightbox.setAttribute("aria-hidden", "false");
@@ -547,11 +681,13 @@
         document.body.style.overflow = "";
       }
 
-      document.querySelectorAll(".step-tile").forEach(function (tile) {
+      document.querySelectorAll(".step-tile").forEach(function (tile, index) {
         var img = tile.querySelector("img");
         var thumb = tile.getAttribute("data-thumb");
         var full = tile.getAttribute("data-full") || thumb;
         var caption = tile.getAttribute("data-caption") || "";
+
+        stepItems.push({ full: full, caption: caption, tile: tile });
 
         if (img && thumb) {
           img.alt = caption;
@@ -566,18 +702,54 @@
 
         tile.addEventListener("click", function () {
           if (tile.classList.contains("is-empty")) return;
-          openLightbox(full, caption);
+          openLightbox(index);
         });
       });
 
-      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", function (e) {
+        e.stopPropagation();
+        showStep(stepIndex - 1);
+      });
+      lightboxNext.addEventListener("click", function (e) {
+        e.stopPropagation();
+        showStep(stepIndex + 1);
+      });
+      lightboxClose.addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeLightbox();
+      });
       lightbox.addEventListener("click", function (e) {
         if (e.target === lightbox) closeLightbox();
       });
+
+      lightboxInner.addEventListener(
+        "touchstart",
+        function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      lightboxInner.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+          if (dx < 0) showStep(stepIndex + 1);
+          else showStep(stepIndex - 1);
+        },
+        { passive: true }
+      );
+
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
-          closeLightbox();
-        }
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showStep(stepIndex - 1);
+        if (e.key === "ArrowRight") showStep(stepIndex + 1);
       });
     })();
   </script>
