@@ -631,22 +631,20 @@
       var params = new URLSearchParams(window.location.search);
       var entry = (params.get("entry") || "").toLowerCase();
 
-      if (entry === "support") {
-        titleEl.textContent = "Need help with your Cold Therapy System?";
-        subEl.textContent = "We’ve got you covered.";
-      } else if (entry === "guide") {
-        titleEl.textContent = "Cold Therapy System";
-        subEl.textContent = "Support & quick start";
-      }
+      // Always keep brand hero at the top after QR scan
+      titleEl.textContent = "Cold Therapy System";
+      subEl.textContent = "Support & quick start";
 
       var prefersReduced =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function pulseTarget(id) {
+      function pulseTarget(id, shouldScroll) {
         var el = document.getElementById(id);
         if (!el) return;
         el.classList.add("is-target");
-        el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        if (shouldScroll) {
+          el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        }
         window.setTimeout(function () {
           el.classList.remove("is-target");
         }, 2200);
@@ -654,12 +652,15 @@
 
       if (entry === "support") {
         window.requestAnimationFrame(function () {
-          pulseTarget("support");
+          pulseTarget("support", true);
         });
       } else if (entry === "guide") {
+        window.scrollTo(0, 0);
         window.requestAnimationFrame(function () {
-          pulseTarget("guide");
+          pulseTarget("guide", false);
         });
+      } else {
+        window.scrollTo(0, 0);
       }
 
       var lightbox = document.getElementById("lightbox");
