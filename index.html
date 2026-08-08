@@ -758,12 +758,37 @@
         if (!stepItems.length) return;
         stepIndex = (index + stepItems.length) % stepItems.length;
         var item = stepItems[stepIndex];
+        var requestId = (showStep._req = (showStep._req || 0) + 1);
         resetZoom();
-        lightboxImg.src = item.full;
         lightboxImg.alt = item.caption || "";
         lightboxCaption.textContent = item.caption || "";
         lightboxPrev.disabled = stepItems.length < 2;
         lightboxNext.disabled = stepItems.length < 2;
+
+        // Show cached thumbnail immediately, then upgrade to full-size
+        if (item.thumb) {
+          lightboxImg.src = item.thumb;
+        }
+        if (item.full && item.full !== item.thumb) {
+          var hi = new Image();
+          hi.decoding = "async";
+          hi.onload = function () {
+            if (showStep._req !== requestId) return;
+            lightboxImg.src = item.full;
+          };
+          hi.src = item.full;
+        } else if (item.full) {
+          lightboxImg.src = item.full;
+        }
+      }
+
+      function preloadStepImages() {
+        stepItems.forEach(function (item) {
+          if (!item.full) return;
+          var img = new Image();
+          img.decoding = "async";
+          img.src = item.full;
+        });
       }
 
       function openLightbox(index) {
@@ -791,7 +816,7 @@
         var full = tile.getAttribute("data-full") || thumb;
         var caption = tile.getAttribute("data-caption") || "";
 
-        stepItems.push({ full: full, caption: caption, tile: tile });
+        stepItems.push({ thumb: thumb, full: full, caption: caption, tile: tile });
 
         if (img && thumb) {
           img.alt = caption;
@@ -804,11 +829,26 @@
           img.src = thumb;
         }
 
+        function warmFull() {
+          if (!full) return;
+          var warm = new Image();
+          warm.decoding = "async";
+          warm.src = full;
+        }
+        tile.addEventListener("pointerenter", warmFull, { once: true });
+        tile.addEventListener("touchstart", warmFull, { once: true, passive: true });
+
         tile.addEventListener("click", function () {
           if (tile.classList.contains("is-empty")) return;
           openLightbox(index);
         });
       });
+
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(preloadStepImages, { timeout: 1500 });
+      } else {
+        window.setTimeout(preloadStepImages, 600);
+      }
 
       lightboxPrev.addEventListener("click", function (e) {
         e.stopPropagation();
