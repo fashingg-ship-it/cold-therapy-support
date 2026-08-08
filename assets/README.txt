@@ -9,10 +9,14 @@ Quick visual steps (2x2 grid; tap to enlarge):
 
 Source PNGs in project root (1.png–4.png) are ignored by git; page uses compressed JPGs above.
 
-Tutorial video (Watch Video button):
+Tutorial video (Watch Video button / embed):
+
+  https://youtu.be/QdQVKdfJajs
+
+Local backup (no longer used by the page):
 
   ice-machine-for-shoulder.mp4
-  (720p H.264 web-optimized; keep clarity, smaller bitrate for mobile)
+  ice-machine-for-shoulder.source.mp4
 
 Recommended: PNG or JPEG, width 800–1200px, compressed for mobile.
 

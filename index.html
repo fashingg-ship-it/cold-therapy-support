@@ -430,12 +430,29 @@
       border-top: 1px solid var(--border);
     }
 
-    .video-wrap video {
+    .video-wrap video,
+    .video-embed {
       display: block;
       width: 100%;
       height: auto;
       max-height: 80vh;
       background: #000;
+    }
+
+    .video-embed {
+      position: relative;
+      width: 100%;
+      max-height: none;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     footer {
@@ -467,7 +484,7 @@
     <!--
       CONFIG — replace these URLs before publishing:
       - GOOGLE_FORM_URL: your form “Send” link (ends with /viewform?usp=sharing or similar)
-      - YOUTUBE_URL: tutorial video (YouTube link, or a file in this repo e.g. assets/….mp4)
+      - YOUTUBE_URL: YouTube watch/share link (embedded under Watch Video)
       - MANUAL_PDF_URL: direct link to your PDF (Dropbox/S3/Drive with download works)
       If MANUAL_PDF_URL is empty, the manual button is hidden.
     -->
@@ -507,16 +524,17 @@
         <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
       </div>
       <div class="video-wrap" id="setup-video">
-        <video
-          id="setup-player"
-          controls
-          playsinline
-          preload="metadata"
-          poster="assets/cold-therapy-in-use.png"
-        >
-          <source src="assets/ice-machine-for-shoulder.mp4?v=3" type="video/mp4" />
-          Your browser does not support this video.
-        </video>
+        <div class="video-embed" id="setup-player">
+          <iframe
+            id="setup-iframe"
+            title="Cold Therapy System setup walkthrough"
+            src="https://www.youtube.com/embed/QdQVKdfJajs?rel=0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
       </div>
     </section>
 
@@ -574,8 +592,8 @@
         // Google Forms → Send → Link
         GOOGLE_FORM_URL:
           "https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en",
-        // Tutorial video (hosted in this repo; bump ?v= when replacing the file)
-        YOUTUBE_URL: "assets/ice-machine-for-shoulder.mp4?v=3",
+        // YouTube watch/share URL (also embedded below Watch Video)
+        YOUTUBE_URL: "https://youtu.be/QdQVKdfJajs",
         MANUAL_PDF_URL: ""
       };
 
@@ -585,9 +603,19 @@
       var titleEl = document.getElementById("page-title");
       var subEl = document.getElementById("page-sub");
       var setupPlayer = document.getElementById("setup-player");
+      var setupIframe = document.getElementById("setup-iframe");
 
       function isPlaceholder(url) {
         return !url || url.indexOf("REPLACE_") === 0;
+      }
+
+      function youtubeIdFromUrl(url) {
+        if (!url) return "";
+        var m =
+          url.match(/[?&]v=([\w-]{6,})/) ||
+          url.match(/youtu\.be\/([\w-]{6,})/) ||
+          url.match(/youtube\.com\/embed\/([\w-]{6,})/);
+        return m ? m[1] : "";
       }
 
       if (!isPlaceholder(CONFIG.GOOGLE_FORM_URL)) {
@@ -598,21 +626,23 @@
         formBtn.title = "Set GOOGLE_FORM_URL in index.html";
       }
 
-      if (!isPlaceholder(CONFIG.YOUTUBE_URL) && setupPlayer) {
-        var videoSrc = CONFIG.YOUTUBE_URL;
-        var sourceEl = setupPlayer.querySelector("source");
-        if (sourceEl) sourceEl.src = videoSrc;
-        setupPlayer.src = videoSrc;
+      if (!isPlaceholder(CONFIG.YOUTUBE_URL)) {
+        var ytId = youtubeIdFromUrl(CONFIG.YOUTUBE_URL);
+        ytBtn.href = CONFIG.YOUTUBE_URL;
+        ytBtn.target = "_blank";
+        ytBtn.rel = "noopener noreferrer";
 
-        ytBtn.href = "#setup-video";
-        ytBtn.removeAttribute("target");
-        ytBtn.removeAttribute("rel");
+        if (ytId && setupIframe) {
+          setupIframe.src = "https://www.youtube.com/embed/" + ytId + "?rel=0";
+        }
+
         ytBtn.addEventListener("click", function (e) {
+          if (!setupPlayer) return;
           e.preventDefault();
           setupPlayer.scrollIntoView({ behavior: "smooth", block: "center" });
-          var playPromise = setupPlayer.play();
-          if (playPromise && typeof playPromise.catch === "function") {
-            playPromise.catch(function () {});
+          if (ytId && setupIframe) {
+            setupIframe.src =
+              "https://www.youtube.com/embed/" + ytId + "?rel=0&autoplay=1";
           }
         });
       } else {
