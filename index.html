@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Support and quick start resources for your Cold Therapy System." />
-  <title>Support &amp; Guides</title>
+  <meta name="description" content="Quick start setup guide for your Cold Therapy System." />
+  <title>Quick Start Guide</title>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -171,10 +171,6 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       box-shadow: 0 6px 16px rgba(30, 77, 183, 0.22);
-    }
-
-    .theme-pill--support {
-      background: var(--primary);
     }
 
     .section-theme h2 {
@@ -483,14 +479,13 @@
     -->
     <!--
       CONFIG — replace these URLs before publishing:
-      - GOOGLE_FORM_URL: your form “Send” link (ends with /viewform?usp=sharing or similar)
       - YOUTUBE_URL: YouTube watch/share link (embedded under Watch Video)
       - MANUAL_PDF_URL: direct link to your PDF (Dropbox/S3/Drive with download works)
       If MANUAL_PDF_URL is empty, the manual button is hidden.
     -->
     <div class="hero">
       <h1 id="page-title">Cold Therapy System</h1>
-      <p id="page-sub">Support &amp; quick start</p>
+      <p id="page-sub">Quick start</p>
     </div>
 
     <section id="guide" aria-labelledby="guide-heading">
@@ -552,52 +547,16 @@
         <p class="lightbox-hint">Pinch to zoom · Double-tap · Swipe for next step</p>
       </div>
     </div>
-
-    <section id="support" aria-labelledby="support-heading">
-      <div class="section-theme">
-        <span class="theme-pill theme-pill--support">Support</span>
-        <h2 id="support-heading">Submit a request</h2>
-        <p>
-          Include your Amazon order number and issue type. Issue description is optional but helps us resolve faster.
-        </p>
-      </div>
-      <div class="btn-row">
-        <a id="btn-form" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Submit a Request</a>
-      </div>
-      <p class="fineprint">For warranty questions, you can find your purchase record in your Amazon order history.</p>
-    </section>
-
-    <div class="badges">
-      <div class="badge badge--warranty">
-        <span class="badge-pill badge-pill--warranty">Warranty</span>
-        <p class="badge-title">12 months covered</p>
-        <p class="badge-copy">Coverage begins on the date you receive the product.</p>
-      </div>
-      <div class="badge">
-        <span class="badge-pill">Response time</span>
-        <p class="badge-title">Within 24 business hours</p>
-        <p class="badge-copy">Most issues receive a first response in one business day.</p>
-      </div>
-    </div>
-
-    <footer>
-      <p>We respect your privacy. Your data is used solely to assist with your support request.</p>
-      <p>Most issues are resolved within 24 business hours.</p>
-    </footer>
   </main>
 
   <script>
     (function () {
       var CONFIG = {
-        // Google Forms → Send → Link
-        GOOGLE_FORM_URL:
-          "https://docs.google.com/forms/d/e/1FAIpQLScrvOwhNX3SxxCxnE9tp4rHdCBYmbXLLNBshskPxpVISd2gwg/viewform?hl=en",
         // YouTube watch/share URL (also embedded below Watch Video)
         YOUTUBE_URL: "https://youtu.be/QdQVKdfJajs",
         MANUAL_PDF_URL: ""
       };
 
-      var formBtn = document.getElementById("btn-form");
       var ytBtn = document.getElementById("btn-youtube");
       var manualBtn = document.getElementById("btn-manual");
       var titleEl = document.getElementById("page-title");
@@ -616,14 +575,6 @@
           url.match(/youtu\.be\/([\w-]{6,})/) ||
           url.match(/youtube\.com\/embed\/([\w-]{6,})/);
         return m ? m[1] : "";
-      }
-
-      if (!isPlaceholder(CONFIG.GOOGLE_FORM_URL)) {
-        formBtn.href = CONFIG.GOOGLE_FORM_URL;
-      } else {
-        formBtn.href = "#support";
-        formBtn.setAttribute("aria-disabled", "true");
-        formBtn.title = "Set GOOGLE_FORM_URL in index.html";
       }
 
       if (!isPlaceholder(CONFIG.YOUTUBE_URL)) {
@@ -663,7 +614,7 @@
 
       // Always keep brand hero at the top after QR scan
       titleEl.textContent = "Cold Therapy System";
-      subEl.textContent = "Support & quick start";
+      subEl.textContent = "Quick start";
 
       var prefersReduced =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -680,17 +631,11 @@
         }, 2200);
       }
 
-      if (entry === "support") {
-        window.requestAnimationFrame(function () {
-          pulseTarget("support", true);
-        });
-      } else if (entry === "guide") {
-        window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
+      if (entry === "guide") {
         window.requestAnimationFrame(function () {
           pulseTarget("guide", false);
         });
-      } else {
-        window.scrollTo(0, 0);
       }
 
       var lightbox = document.getElementById("lightbox");
