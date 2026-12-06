@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Quick start setup guide for your Cold Therapy System." />
   <title>Quick Start Guide</title>
+  <script>
+    if ((new URLSearchParams(window.location.search).get("entry") || "").toLowerCase() === "guide") {
+      window.location.replace("./select.html");
+    }
+  </script>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -469,6 +474,11 @@
       color: var(--muted);
       line-height: 1.45;
     }
+    .version-link {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -483,6 +493,7 @@
       - MANUAL_PDF_URL: direct link to your PDF (Dropbox/S3/Drive with download works)
       If MANUAL_PDF_URL is empty, the manual button is hidden.
     -->
+    <a class="version-link" href="./select.html">Choose a version</a>
     <div class="hero">
       <h1 id="page-title">Cold Therapy System</h1>
       <p id="page-sub">Quick start</p>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Quick start setup guide for your Cold Therapy System." />
+  <title>Quick Start Guide — 2.0 Air Bladder Edition</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5c6670;
+      --primary: #1e4db7;
+      --primary-hover: #163a90;
+      --accent-bg: #e8f5e9;
+      --accent-text: #1b5e20;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --max: 560px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 0.35rem 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1rem 0 0;
+    }
+
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 1.05rem 1.1rem;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge--warranty {
+      background: linear-gradient(180deg, #eefaf0 0%, #e8f5e9 100%);
+      border-color: #b7dfb9;
+      color: var(--accent-text);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 16px rgba(30, 77, 183, 0.18);
+      margin-bottom: 0.65rem;
+    }
+
+    .badge-pill--warranty {
+      background: #2e7d32;
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.22);
+    }
+
+    .badge-title {
+      margin: 0 0 0.3rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .badge--warranty .badge-title {
+      color: #1b5e20;
+    }
+
+    .badge-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .badge--warranty .badge-copy {
+      color: #2f6b34;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 1.25rem 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    #guide {
+      padding-bottom: 0;
+      overflow: hidden;
+    }
+
+    section.is-target {
+      outline: 3px solid rgba(30, 77, 183, 0.35);
+      outline-offset: 2px;
+    }
+
+    section h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    section > p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .section-theme {
+      margin: 0 0 1rem;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 16px rgba(30, 77, 183, 0.22);
+    }
+
+    .section-theme h2 {
+      margin: 0.7rem 0 0.4rem;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .section-theme p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e0e7ff;
+    }
+
+    .steps-intro {
+      margin: 0 0 0.65rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin: 0 0 1.15rem;
+    }
+
+    .step-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .step-tile:focus-visible {
+      outline: 3px solid rgba(30, 77, 183, 0.45);
+      outline-offset: 2px;
+    }
+
+    .step-tile img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .step-tile.is-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      border-style: dashed;
+      background: #f3f6f9;
+    }
+
+    .step-tile.is-empty img {
+      display: none;
+    }
+
+    .step-ph {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .step-tile.step-tile--reference {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .step-reference-title {
+      padding: 0.55rem 0.65rem;
+      color: #063674;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .step-badge {
+      position: absolute;
+      top: 0.4rem;
+      left: 0.4rem;
+      min-width: 1.35rem;
+      height: 1.35rem;
+      padding: 0 0.35rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      background: rgba(8, 12, 18, 0.94);
+      touch-action: none;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-toolbar {
+      position: relative;
+      z-index: 3;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      padding-top: calc(0.65rem + env(safe-area-inset-top, 0px));
+    }
+
+    .lightbox-toolbar .lightbox-nav {
+      position: static;
+      transform: none;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .lightbox-stage.is-panning {
+      cursor: grabbing;
+    }
+
+    .lightbox-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background: #111;
+      border-radius: 0;
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .lightbox-close {
+      width: 2.4rem;
+      height: 2.4rem;
+      border: none;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-nav {
+      width: 2.4rem;
+      height: 2.4rem;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .lightbox-meta {
+      flex: 0 0 auto;
+      padding: 0.55rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+    }
+
+    .lightbox-caption {
+      margin: 0;
+      color: #e8eef7;
+      font-size: 0.92rem;
+    }
+
+    .lightbox-hint {
+      margin: 0.3rem 0 0;
+      color: rgba(232, 238, 247, 0.72);
+      font-size: 0.75rem;
+    }
+
+    .video-wrap {
+      margin: 1.25rem 0 0;
+    }
+
+    .video-wrap h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    .video-slot {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      padding: 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    a.video-slot {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .video-slot[hidden] {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.75rem 0 0;
+      line-height: 1.55;
+    }
+
+    footer p {
+      margin: 0.4rem 0;
+    }
+
+    .fineprint {
+      margin: 0.75rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .version-link {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+  </style>
+</head>
+<body>
+  <main>
+    <!--
+      CONFIG — replace these URLs before publishing:
+      - YOUTUBE_URL: 2.0 YouTube watch/share link (leave empty to show the video placeholder)
+      - MANUAL_PDF_URL: direct link to your PDF (Dropbox/S3/Drive with download works)
+      If MANUAL_PDF_URL is empty, the manual button is hidden.
+    -->
+    <a class="version-link" href="./select.html">Choose a version</a>
+    <div class="hero">
+      <h1 id="page-title">Cold Therapy System</h1>
+      <p>2.0 Air Bladder Edition</p>
+    </div>
+
+    <section id="guide" aria-labelledby="guide-heading">
+      <div class="section-theme">
+        <span class="theme-pill">Quick start</span>
+        <h2 id="guide-heading">Set up in 6 steps</h2>
+        <p>Tap a step image for a larger view.</p>
+      </div>
+
+      <div class="steps-grid" id="quick-steps" aria-label="Quick start steps">
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-1.jpg" data-full="assets/quick-step-1-full.jpg" data-caption="Step 1 — Add Ice & Water" aria-label="Open step 1: Add Ice and Water">
+          <img alt="" />
+          <span class="step-ph">Step 1</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-2.jpg" data-full="assets/quick-step-2-full.jpg" data-caption="Step 2 — Place Pump in Bucket" aria-label="Open step 2: Place Pump in Bucket">
+          <img alt="" />
+          <span class="step-ph">Step 2</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-3.jpg" data-full="assets/quick-step-3-full.jpg" data-caption="Step 3 — Wear & Secure" aria-label="Open step 3: Wear and Secure">
+          <img alt="" />
+          <span class="step-ph">Step 3</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-4-air-bladder.webp" data-full="assets/quick-step-4-air-bladder-full.webp" data-caption="Step 4 — Adjust the Air Bladder" aria-label="Enlarge step 4: Adjust the Air Bladder. Squeeze pump to inflate. Use top valve to deflate.">
+          <img alt="" />
+          <span class="step-ph">Step 4</span>
+        </button>
+        <button type="button" class="step-tile is-empty" data-thumb="assets/quick-step-5-controller.webp" data-full="assets/quick-step-5-controller-full.webp" data-caption="Step 5 — Set Mode &amp; Speed" aria-label="Enlarge step 5: Set Mode and Speed. The display shows PC Mode and L1 Speed. The left buttons are labeled MODE and the right buttons SPEED.">
+          <img alt="" />
+          <span class="step-ph">Step 5</span>
+        </button>
+        <button type="button" class="step-tile step-tile--reference is-empty" data-thumb="assets/quick-step-6-controller.png" data-caption="Step 6 — Controller Reference" aria-label="Enlarge step 6: Controller Reference">
+          <span class="step-reference-title">Controller Reference</span>
+          <img alt="" />
+        </button>
+      </div>
+
+      <div class="btn-row">
+        <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
+      </div>
+      <section class="video-wrap" id="setup-video" aria-labelledby="video-heading">
+        <h3 id="video-heading">2.0 Setup Video</h3>
+        <div id="video-placeholder" class="video-slot">Video coming soon</div>
+        <a id="btn-youtube" class="video-slot" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a>
+      </section>
+    </section>
+
+    <div id="lightbox" class="lightbox" hidden aria-hidden="true">
+      <div class="lightbox-toolbar">
+        <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Previous step">&#8249;</button>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+        <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Next step">&#8250;</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <img id="lightbox-img" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <p class="lightbox-hint">Pinch to zoom · Double-tap · Swipe for next step</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var CONFIG = {
+        // YouTube watch/share URL for the 2.0 setup video
+        YOUTUBE_URL: "",
+        MANUAL_PDF_URL: ""
+      };
+
+      var ytBtn = document.getElementById("btn-youtube");
+      var manualBtn = document.getElementById("btn-manual");
+
+      function isPlaceholder(url) {
+        return !url || url.indexOf("REPLACE_") === 0;
+      }
+
+      if (!isPlaceholder(CONFIG.YOUTUBE_URL)) {
+        ytBtn.href = CONFIG.YOUTUBE_URL;
+        ytBtn.hidden = false;
+        document.getElementById("video-placeholder").hidden = true;
+      }
+
+      if (!isPlaceholder(CONFIG.MANUAL_PDF_URL)) {
+        manualBtn.href = CONFIG.MANUAL_PDF_URL;
+      } else {
+        manualBtn.style.display = "none";
+      }
+
+      var lightbox = document.getElementById("lightbox");
+      var lightboxStage = document.getElementById("lightbox-stage");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var lightboxCaption = document.getElementById("lightbox-caption");
+      var lightboxClose = document.getElementById("lightbox-close");
+      var lightboxPrev = document.getElementById("lightbox-prev");
+      var lightboxNext = document.getElementById("lightbox-next");
+      var stepItems = [];
+      var stepIndex = 0;
+
+      var scale = 1;
+      var tx = 0;
+      var ty = 0;
+      var minScale = 1;
+      var maxScale = 4;
+      var pointers = new Map();
+      var pinchStartDist = 0;
+      var pinchStartScale = 1;
+      var panStartX = 0;
+      var panStartY = 0;
+      var panOriginX = 0;
+      var panOriginY = 0;
+      var lastTapTime = 0;
+      var swipeStartX = 0;
+      var swipeStartY = 0;
+      var swipeTracking = false;
+
+      function applyTransform() {
+        lightboxImg.style.transform =
+          "translate3d(" + tx + "px," + ty + "px,0) scale(" + scale + ")";
+      }
+
+      function resetZoom() {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        applyTransform();
+      }
+
+      function clampPan() {
+        if (scale <= 1.01) {
+          tx = 0;
+          ty = 0;
+          return;
+        }
+        var maxX = (lightboxStage.clientWidth * (scale - 1)) / 2;
+        var maxY = (lightboxStage.clientHeight * (scale - 1)) / 2;
+        if (tx > maxX) tx = maxX;
+        if (tx < -maxX) tx = -maxX;
+        if (ty > maxY) ty = maxY;
+        if (ty < -maxY) ty = -maxY;
+      }
+
+      function pointerDistance() {
+        var pts = Array.from(pointers.values());
+        if (pts.length < 2) return 0;
+        var dx = pts[0].x - pts[1].x;
+        var dy = pts[0].y - pts[1].y;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+      function showStep(index) {
+        if (!stepItems.length) return;
+        stepIndex = (index + stepItems.length) % stepItems.length;
+        var item = stepItems[stepIndex];
+        var requestId = (showStep._req = (showStep._req || 0) + 1);
+        resetZoom();
+        lightboxImg.alt = item.caption || "";
+        lightboxCaption.textContent = item.caption || "";
+        lightboxPrev.disabled = stepItems.length < 2;
+        lightboxNext.disabled = stepItems.length < 2;
+
+        // Show cached thumbnail immediately, then upgrade to full-size
+        if (item.thumb) {
+          lightboxImg.src = item.thumb;
+        }
+        if (item.full && item.full !== item.thumb) {
+          var hi = new Image();
+          hi.decoding = "async";
+          hi.onload = function () {
+            if (showStep._req !== requestId) return;
+            lightboxImg.src = item.full;
+          };
+          hi.src = item.full;
+        } else if (item.full) {
+          lightboxImg.src = item.full;
+        }
+      }
+
+      function preloadStepImages() {
+        stepItems.forEach(function (item) {
+          if (!item.full) return;
+          var img = new Image();
+          img.decoding = "async";
+          img.src = item.full;
+        });
+      }
+
+      function openLightbox(index) {
+        if (!stepItems.length) return;
+        showStep(index);
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImg.removeAttribute("src");
+        resetZoom();
+        pointers.clear();
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".step-tile[data-thumb]").forEach(function (tile, index) {
+        var img = tile.querySelector("img");
+        var thumb = tile.getAttribute("data-thumb");
+        var full = tile.getAttribute("data-full") || thumb;
+        var caption = tile.getAttribute("data-caption") || "";
+
+        stepItems.push({ thumb: thumb, full: full, caption: caption, tile: tile });
+
+        if (img && thumb) {
+          img.alt = caption;
+          img.addEventListener("load", function () {
+            tile.classList.remove("is-empty");
+          });
+          img.addEventListener("error", function () {
+            tile.classList.add("is-empty");
+          });
+          img.src = thumb;
+        }
+
+        function warmFull() {
+          if (!full) return;
+          var warm = new Image();
+          warm.decoding = "async";
+          warm.src = full;
+        }
+        tile.addEventListener("pointerenter", warmFull, { once: true });
+        tile.addEventListener("touchstart", warmFull, { once: true, passive: true });
+
+        tile.addEventListener("click", function () {
+          if (tile.classList.contains("is-empty")) return;
+          openLightbox(index);
+        });
+      });
+
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(preloadStepImages, { timeout: 1500 });
+      } else {
+        window.setTimeout(preloadStepImages, 600);
+      }
+
+      lightboxPrev.addEventListener("click", function (e) {
+        e.stopPropagation();
+        showStep(stepIndex - 1);
+      });
+      lightboxNext.addEventListener("click", function (e) {
+        e.stopPropagation();
+        showStep(stepIndex + 1);
+      });
+      lightboxClose.addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeLightbox();
+      });
+
+      lightboxStage.addEventListener(
+        "wheel",
+        function (e) {
+          if (!lightbox.classList.contains("is-open")) return;
+          e.preventDefault();
+          var next = scale * (e.deltaY < 0 ? 1.12 : 0.9);
+          scale = Math.min(maxScale, Math.max(minScale, next));
+          if (scale <= 1.01) {
+            scale = 1;
+            tx = 0;
+            ty = 0;
+          }
+          clampPan();
+          applyTransform();
+        },
+        { passive: false }
+      );
+
+      lightboxStage.addEventListener("pointerdown", function (e) {
+        lightboxStage.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 1) {
+          panStartX = e.clientX;
+          panStartY = e.clientY;
+          panOriginX = tx;
+          panOriginY = ty;
+          swipeStartX = e.clientX;
+          swipeStartY = e.clientY;
+          swipeTracking = scale <= 1.01;
+          lightboxStage.classList.add("is-panning");
+
+          var now = Date.now();
+          if (now - lastTapTime < 280) {
+            if (scale > 1.05) {
+              resetZoom();
+            } else {
+              scale = 2.4;
+              tx = 0;
+              ty = 0;
+              applyTransform();
+            }
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        } else if (pointers.size === 2) {
+          swipeTracking = false;
+          pinchStartDist = pointerDistance();
+          pinchStartScale = scale;
+        }
+      });
+
+      lightboxStage.addEventListener("pointermove", function (e) {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 2 && pinchStartDist > 0) {
+          var dist = pointerDistance();
+          scale = Math.min(
+            maxScale,
+            Math.max(minScale, pinchStartScale * (dist / pinchStartDist))
+          );
+          clampPan();
+          applyTransform();
+          return;
+        }
+
+        if (pointers.size === 1 && scale > 1.01) {
+          tx = panOriginX + (e.clientX - panStartX);
+          ty = panOriginY + (e.clientY - panStartY);
+          clampPan();
+          applyTransform();
+        }
+      });
+
+      function endPointer(e) {
+        if (!pointers.has(e.pointerId)) return;
+        var wasSwipe = swipeTracking && pointers.size === 1 && scale <= 1.01;
+        var dx = e.clientX - swipeStartX;
+        var dy = e.clientY - swipeStartY;
+        pointers.delete(e.pointerId);
+
+        if (pointers.size < 2) {
+          pinchStartDist = 0;
+        }
+        if (pointers.size === 0) {
+          lightboxStage.classList.remove("is-panning");
+          if (wasSwipe && Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) showStep(stepIndex + 1);
+            else showStep(stepIndex - 1);
+          }
+          swipeTracking = false;
+        }
+      }
+
+      lightboxStage.addEventListener("pointerup", endPointer);
+      lightboxStage.addEventListener("pointercancel", endPointer);
+      lightboxStage.addEventListener("pointerleave", function (e) {
+        if (pointers.has(e.pointerId)) endPointer(e);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showStep(stepIndex - 1);
+        if (e.key === "ArrowRight") showStep(stepIndex + 1);
+        if (e.key === "+" || e.key === "=") {
+          scale = Math.min(maxScale, scale * 1.2);
+          clampPan();
+          applyTransform();
+        }
+        if (e.key === "-") {
+          scale = Math.max(minScale, scale / 1.2);
+          if (scale <= 1.01) resetZoom();
+          else {
+            clampPan();
+            applyTransform();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
