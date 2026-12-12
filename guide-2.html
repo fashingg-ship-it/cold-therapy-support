@@ -437,33 +437,34 @@
     }
 
     .video-wrap {
-      margin: 1.25rem 0 0;
+      margin: 1rem -1.1rem 0;
+      background: #000;
+      border-top: 1px solid var(--border);
     }
 
-    .video-wrap h3 {
-      margin: 0 0 0.5rem;
-      font-size: 1rem;
+    .video-wrap video,
+    .video-embed {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      background: #000;
     }
 
-    .video-slot {
-      display: grid;
-      place-items: center;
+    .video-embed {
+      position: relative;
+      width: 100%;
+      max-height: none;
       aspect-ratio: 16 / 9;
-      padding: 1rem;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      color: var(--muted);
-      text-align: center;
+      overflow: hidden;
     }
 
-    a.video-slot {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .video-slot[hidden] {
-      display: none;
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     footer {
@@ -496,7 +497,7 @@
   <main>
     <!--
       CONFIG — replace these URLs before publishing:
-      - YOUTUBE_URL: 2.0 YouTube watch/share link (leave empty to show the video placeholder)
+      - YOUTUBE_URL: 2.0 YouTube watch/share link (embedded under Watch Video)
       - MANUAL_PDF_URL: direct link to your PDF (Dropbox/S3/Drive with download works)
       If MANUAL_PDF_URL is empty, the manual button is hidden.
     -->
@@ -541,13 +542,22 @@
       </div>
 
       <div class="btn-row">
+        <a id="btn-youtube" class="btn btn-primary" href="#setup-video">Watch Video</a>
         <a id="btn-manual" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Download user manual (PDF)</a>
       </div>
-      <section class="video-wrap" id="setup-video" aria-labelledby="video-heading">
-        <h3 id="video-heading">2.0 Setup Video</h3>
-        <div id="video-placeholder" class="video-slot">Video coming soon</div>
-        <a id="btn-youtube" class="video-slot" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a>
-      </section>
+      <div class="video-wrap" id="setup-video">
+        <div class="video-embed" id="setup-player">
+          <iframe
+            id="setup-iframe"
+            title="Cold Therapy System 2.0 setup walkthrough"
+            src="https://www.youtube.com/embed/2IT-NczvEX4?rel=0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+      </div>
     </section>
 
     <div id="lightbox" class="lightbox" hidden aria-hidden="true">
@@ -576,15 +586,46 @@
 
       var ytBtn = document.getElementById("btn-youtube");
       var manualBtn = document.getElementById("btn-manual");
+      var setupPlayer = document.getElementById("setup-player");
+      var setupIframe = document.getElementById("setup-iframe");
 
       function isPlaceholder(url) {
         return !url || url.indexOf("REPLACE_") === 0;
       }
 
+      function youtubeIdFromUrl(url) {
+        if (!url) return "";
+        var m =
+          url.match(/[?&]v=([\w-]{6,})/) ||
+          url.match(/youtu\.be\/([\w-]{6,})/) ||
+          url.match(/youtube\.com\/embed\/([\w-]{6,})/);
+        return m ? m[1] : "";
+      }
+
       if (!isPlaceholder(CONFIG.YOUTUBE_URL)) {
+        var ytId = youtubeIdFromUrl(CONFIG.YOUTUBE_URL);
         ytBtn.href = CONFIG.YOUTUBE_URL;
-        ytBtn.hidden = false;
-        document.getElementById("video-placeholder").hidden = true;
+        ytBtn.target = "_blank";
+        ytBtn.rel = "noopener noreferrer";
+
+        if (ytId && setupIframe) {
+          setupIframe.src = "https://www.youtube.com/embed/" + ytId + "?rel=0";
+        }
+
+        ytBtn.addEventListener("click", function (e) {
+          if (!setupPlayer) return;
+          e.preventDefault();
+          setupPlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (ytId && setupIframe) {
+            setupIframe.src =
+              "https://www.youtube.com/embed/" + ytId + "?rel=0&autoplay=1";
+          }
+        });
+      } else {
+        ytBtn.href = "#guide";
+        ytBtn.removeAttribute("target");
+        ytBtn.title = "Replace YOUTUBE_URL in guide-2.html with your video URL";
+        if (setupPlayer) setupPlayer.parentElement.style.display = "none";
       }
 
       if (!isPlaceholder(CONFIG.MANUAL_PDF_URL)) {
